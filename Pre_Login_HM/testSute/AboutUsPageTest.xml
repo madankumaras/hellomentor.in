@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Suite" parallel="false">
+
+	<!-- Register your listener here -->
+	<listeners>
+		<listener class-name="Pre_login.testComponents.Listeners" />
+	</listeners>
+
+	<test thread-count="5" name="Test">
+		<classes>
+			<class name="Pre_login.testComponents.baseTest" />
+			<class name="Prelogin.Tests.AboutUsPageTest" />
+		</classes>
+	</test> <!--
+	Test -->
+
+</suite> <!--
+Suite -->
