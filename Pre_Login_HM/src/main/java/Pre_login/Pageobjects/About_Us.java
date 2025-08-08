@@ -2,115 +2,200 @@ package Pre_login.Pageobjects;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
+import java.util.Set;
+
 import Pre_login_base.AbstractComponents.basePage;
 
 public class About_Us extends basePage {
 
-    @FindBy(css = "nav .routesComponent_navbar_active_navlink__AQOZi")
-    private WebElement aboutUsMenuLink;
+	Portal_LoginPage portalLogin = new Portal_LoginPage(driver);
 
-    @FindBy(css = ".header_navbar_brand__syD_Y img[alt='logo']")
-    private WebElement siteLogo;
+	// AboutUsPage--web
+	@FindBy(xpath = "//a[normalize-space()='About Us']")
+	private WebElement aboutUsPage;
 
-    @FindBy(id = "header-search-input")
-    private WebElement headerSearchInput;
+	// AboutUsPage--mobile
+	@FindBy(xpath = "//p[normalize-space()='About Us']")
+	private WebElement aboutUsMobilePage;
 
-    @FindBy(id = "header-login")
-    private WebElement loginButton;
+	@FindBy(css = ".searchMockComponent_navbar_input_placeholder__tisiU")
+	private WebElement mobilesearch;
 
-    @FindBy(css = ".header_mobile_loginbtn__46zyB")
-    private WebElement mobileLoginButton;
+	@FindBy(id = "header-search-input")
+	private WebElement headerSearchInput;
 
-    @FindBy(css = ".header_mobile_menu__tgRYy")
-    private WebElement mobileMenuButton;
+	@FindBy(css = ".searchModal_searchbar_input__1xISu")
+	private WebElement searchInputInModal;
 
-    // Attend a FREE 1-to-1 Counselling Session.
-    @FindBy(xpath = "//button[normalize-space()='Book Now']")
-    private WebElement submitButton;
+	@FindBy(css = ".searchModal_suggestion_section_scroll__RfrS2")
+	private WebElement searchSuggestionSection;
 
-    // Privacy Policy link
-    @FindBy(xpath = "//a[normalize-space()='Privacy Policy']")
-    private WebElement privacyPolicyLink;
+	@FindBy(xpath = "//*[name()='path' and contains(@fill-rule,'evenodd')]")
+	private WebElement closeSearchSuggestionButton;
 
-    // Referral Policy link
-    @FindBy(xpath = "//a[normalize-space()='Referral Policy']")
-    private WebElement referralPolicyLink;
+	@FindBy(id = "header-login")
+	private WebElement loginButton;
 
-    // Terms of Services link
-    @FindBy(xpath = "//a[normalize-space()='Terms of Services']")
-    private WebElement termsOfServicesLink;
+	@FindBy(css = ".header_mobile_loginbtn__46zyB")
+	private WebElement mobileLoginButton;
 
-    // Cancellation Policy link
-    @FindBy(xpath = "//a[normalize-space()='Cancellation Policy']")
-    private WebElement cancellationPolicyLink;
+	@FindBy(xpath = "//a[normalize-space()='Privacy Policy']")
+	private WebElement privacyPolicyLink;
 
-    // FAQ link
-    @FindBy(xpath = "//a[normalize-space()='FAQ']")
-    private WebElement faqLink;
+	@FindBy(xpath = "//a[normalize-space()='Referral Policy']")
+	private WebElement referralPolicyLink;
 
-    // Constructor
-    public About_Us(WebDriver driver) {
-        super(driver);
-        PageFactory.initElements(driver, this);
-    }
+	@FindBy(xpath = "//a[normalize-space()='Terms of services']")
+	private WebElement termsOfServicesLink;
 
-    public void clickAboutUsMenuLink() {
-        aboutUsMenuLink.click();
-    }
+	@FindBy(xpath = "//a[normalize-space()='Cancellation Policy']")
+	private WebElement cancellationPolicyLink;
 
-    public boolean isLogoDisplayed() {
-        return siteLogo.isDisplayed();
-    }
+	@FindBy(xpath = "//a[normalize-space()='FAQ']")
+	private WebElement faqLink;
 
-    public void searchFromHeader(String query) {
-        headerSearchInput.clear();
-        headerSearchInput.sendKeys(query);
-    }
+	public About_Us(WebDriver driver) {
+		super(driver);
+		PageFactory.initElements(driver, this);
+	}
 
-    public void clickLoginButton() {
-        loginButton.click();
-    }
+	// ==== Regular (simple) actions ====
 
-    public void clickMobileLoginButton() {
-        mobileLoginButton.click();
-    }
+	public void AboutUs() {
+		click(aboutUsPage);
+	}
 
-    public void clickMobileMenuButton() {
-        mobileMenuButton.click();
-    }
+	public void AboutUsMobile() {
+		click(aboutUsMobilePage);
+	}
 
-    public void clickBookNow() {
-        submitButton.click();
-        
-    }
+	public void searchFromHeader(String query) {
+		click(headerSearchInput);
+		enterText(searchInputInModal, query);
+	}
 
-    public void clickPrivacyPolicy() {
-        privacyPolicyLink.click();
-    }
+	public void searchFromMobileHeader(String query) {
+		mobileMenuIcon.click();
+		click(mobilesearch);
+		enterText(searchInputInModal, query);
+	}
 
-    public void clickReferralPolicy() {
-      
-        referralPolicyLink.click();
-    }
+	public void SearchSuggestionCheck() {
+		waitForWebElementToAppear(searchSuggestionSection, 8);
+		if (searchSuggestionSection.isDisplayed()) {
+			closeSearchSuggestionButton.click();
+		} else {
+			throw new RuntimeException("Search suggestion section not visible!");
+		}
+	}
 
-    public void clickTermsOfServices() {
-     
-        termsOfServicesLink.click();
-    }
+	public boolean webPortalLogin(String expectedUrlSubstring) {
+		return portalLogin.clickPlanBuyOrSignUpAndValidatePortal(loginButton, expectedUrlSubstring);
+	}
 
-    public void clickCancellationPolicy() {
-        
-        cancellationPolicyLink.click();
-    }
+	public boolean mobilePortalLogin(String expectedUrlSubstring) {
+		return portalLogin.clickPlanBuyOrSignUpAndValidatePortal(mobileLoginButton, expectedUrlSubstring);
+	}
 
-    public void clickFAQ() {
-        
-      faqLink.click();
-    }
+	// ==== Ctrl+Click and Validate Links in New Tab ====
+	// Returns true if both title and URL contain expected text and page is not
+	// error.
 
-    // The rest of your BasePage utilities like scrollToElement(WebElement) and waitForVisibility(WebElement) 
-    // can be used as you already designed them.
+	public boolean validatePrivacyPolicy() {
 
+		return ctrlClickLinkAndValidate(privacyPolicyLink, "Privacy", "privacy");
+	}
+
+	public boolean validateReferralPolicy() {
+
+		return ctrlClickLinkAndValidate(referralPolicyLink, "Referral", "referral");
+	}
+
+	public boolean validateTermsOfServices() {
+
+		return ctrlClickLinkAndValidate(termsOfServicesLink, "Terms", "madan");
+	}
+
+	public boolean validateCancellationPolicy() {
+
+		return ctrlClickLinkAndValidate(cancellationPolicyLink, "Cancellation", "cancellation");
+	}
+
+	public boolean validateFAQ() {
+
+		return ctrlClickLinkAndValidate(faqLink, "FAQ", "faq");
+	}
+
+	/**
+	 * Generic Ctrl+Click method to open link in new tab, validate page, and close
+	 * tab. Returns true if title and url contain expected substrings.
+	 */
+
+	private boolean ctrlClickLinkAndValidate(WebElement link, String titleKeyword, String urlKeyword) {
+		String originalWindow = driver.getWindowHandle();
+
+		// Scroll and wait for link to appear
+		scrollToElement(link);
+		waitForWebElementToAppear(link, 8);
+
+		// Get href from link
+		String href = link.getAttribute("href");
+		if (href == null || href.isEmpty()) {
+			throw new RuntimeException("Link does not have a valid href!");
+		}
+
+		// Save old windows before opening new tab
+		Set<String> oldWindows = driver.getWindowHandles();
+
+		// Use JS to open link in new tab
+		((JavascriptExecutor) driver).executeScript("window.open(arguments[0], '_blank');", href);
+
+		// Wait for new tab
+		String newTab = null;
+		for (int i = 0; i < 20; i++) {
+			Set<String> allWindows = driver.getWindowHandles();
+			if (allWindows.size() > oldWindows.size()) {
+				allWindows.removeAll(oldWindows);
+				newTab = allWindows.iterator().next();
+				break;
+			}
+			try {
+				Thread.sleep(100);
+			} catch (InterruptedException ignored) {
+			}
+		}
+
+		if (newTab == null)
+			throw new RuntimeException("New tab did not open for link!");
+
+		driver.switchTo().window(newTab);
+		// System.out.println("Switched to new tab: " + newTab);
+
+		// Wait until title or URL is available
+		new WebDriverWait(driver, Duration.ofSeconds(10))
+				.until(webDriver -> !webDriver.getTitle().isEmpty() || webDriver.getCurrentUrl().contains(urlKeyword));
+
+		String pageTitle = driver.getTitle();
+		String pageUrl = driver.getCurrentUrl();
+
+		boolean titleOK = pageTitle != null && pageTitle.toLowerCase().contains(titleKeyword.toLowerCase());
+		boolean urlOK = pageUrl != null && pageUrl.toLowerCase().contains(urlKeyword.toLowerCase());
+		boolean notError = pageTitle != null && !pageTitle.toLowerCase().contains("error")
+				&& !pageTitle.toLowerCase().contains("404") && !pageTitle.toLowerCase().contains("500");
+
+		// System.out.println("Tab check: title = " + pageTitle + ", url = " + pageUrl);
+		// System.out.println("Validation → titleOK: " + titleOK + ", urlOK: " + urlOK +
+		// ", notError: " + notError);
+
+		driver.close();
+		driver.switchTo().window(originalWindow);
+
+		return titleOK && urlOK && notError;
+	}
 }

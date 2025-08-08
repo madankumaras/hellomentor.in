@@ -1,93 +1,125 @@
 package Pre_login.testComponents;
 
-import org.openqa.selenium.OutputType;
-import org.openqa.selenium.TakesScreenshot;
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
-import org.openqa.selenium.logging.LogEntry;
-import org.openqa.selenium.logging.LogType;
-import org.testng.ITestResult;
-import org.testng.annotations.AfterClass;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.firefox.FirefoxOptions;
+import org.openqa.selenium.edge.EdgeDriver;
+import org.openqa.selenium.edge.EdgeOptions;
+import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
-import org.testng.annotations.BeforeClass;
+import org.testng.annotations.BeforeMethod;
+import org.testng.asserts.SoftAssert;
+
+import com.aventstack.extentreports.ExtentTest;
+import com.aventstack.extentreports.MediaEntityBuilder;
 
 import Pre_login.resources.GlobalData;
 
-import java.io.File;
-import java.io.IOException;
 import java.time.Duration;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
-import org.apache.commons.io.FileUtils;
 
 public abstract class baseTest {
-	protected WebDriver driver;
+
+	public WebDriver driver;
+	protected Screenshot_logs Screenshot;
 	protected GlobalData globalData;
 
-	@BeforeClass(alwaysRun = true)
+	@BeforeMethod(alwaysRun = true)
 	public void setUp() throws Exception {
-		// Load global settings from properties file
+		Screenshot = new Screenshot_logs();
 		globalData = new GlobalData();
 		String platform = globalData.getPlatform();
 		String baseUrl = globalData.getBaseUrl();
+		String browser = globalData.getBrowser();
+		boolean isHeadless = globalData.isHeadless();
 
-		ChromeOptions options = new ChromeOptions();
-
-		if (platform.equalsIgnoreCase("mobile")) {
-			// Prepare mobile device emulation via CDP
+		if (platform.equalsIgnoreCase("mobile") && browser.equalsIgnoreCase("chrome")) {
+			ChromeOptions options = new ChromeOptions();
 			Map<String, Object> deviceMetrics = new HashMap<>();
 			deviceMetrics.put("width", globalData.getMobileWidth());
 			deviceMetrics.put("height", globalData.getMobileHeight());
 			deviceMetrics.put("pixelRatio", globalData.getMobilePixelRatio());
-
 			Map<String, Object> mobileEmulation = new HashMap<>();
 			mobileEmulation.put("deviceMetrics", deviceMetrics);
 			mobileEmulation.put("userAgent", "Mozilla/5.0 (iPhone; CPU iPhone OS 13_2_3 like Mac OS X) "
 					+ "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1");
-
 			options.setExperimentalOption("mobileEmulation", mobileEmulation);
+			if (isHeadless)
+				options.addArguments("--headless=new");
+			driver = new ChromeDriver(options);
+
+		} else if (browser.equalsIgnoreCase("chrome")) {
+			ChromeOptions options = new ChromeOptions();
+			if (isHeadless)
+				options.addArguments("--headless=new");
+			driver = new ChromeDriver(options);
+
+		} else if (browser.equalsIgnoreCase("firefox")) {
+			FirefoxOptions options = new FirefoxOptions();
+			if (isHeadless)
+				options.addArguments("--headless");
+			driver = new FirefoxDriver(options);
+
+		} else if (browser.equalsIgnoreCase("edge")) {
+			EdgeOptions options = new EdgeOptions();
+			if (isHeadless)
+				options.addArguments("--headless=new");
+			driver = new EdgeDriver(options);
+
+		} else {
+			throw new IllegalArgumentException("Browser not supported: " + browser);
 		}
 
-		driver = new ChromeDriver(options);
+		driver.manage().window().maximize();
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-		driver.get(baseUrl);
+
+		try {
+			driver.get(baseUrl);
+			WebElement acceptCookiesButton = driver.findElement(By.id("accept_all"));
+			acceptCookiesButton.click();
+		} catch (Exception e) {
+			System.out.println("Accept cookie button not found or error occurred: " + e.getMessage());
+		}
 	}
 
 	@AfterMethod(alwaysRun = true)
-	public void addDiagnosticsOnFailure(ITestResult result) {
-		// Only on failure: get screenshot and logs
-		if (ITestResult.FAILURE == result.getStatus() && driver != null) {
-			// Screenshot handling
-			try {
-				TakesScreenshot ts = (TakesScreenshot) driver;
-				File src = ts.getScreenshotAs(OutputType.FILE);
-				String destPath = "target/screenshots/" + result.getName() + ".png";
-				File dest = new File(destPath);
-				FileUtils.copyFile(src, dest);
-				System.out.println("Screenshot saved: " + destPath);
-				// (Add to your report here if integrating ExtentReports)
-			} catch (IOException e) {
-				System.out.println("Screenshot capture failed: " + e.getMessage());
-			}
-			// Capture browser logs (if Chrome)
-			try {
-				List<LogEntry> logEntries = driver.manage().logs().get(LogType.BROWSER).getAll();
-				for (LogEntry entry : logEntries) {
-					System.out.println("Console: " + entry.getMessage());
-					// (Add these logs to report as needed)
-				}
-			} catch (Exception e) {
-				System.out.println("Log capture failed: " + e.getMessage());
-			}
-		}
-	}
-
-	@AfterClass(alwaysRun = true)
 	public void tearDown() {
 		if (driver != null) {
 			driver.quit();
+		}
+	}
+
+	public void softAssertSS(SoftAssert softAssert, boolean condition, String message, String testCaseName,
+			WebDriver driver) {
+		ExtentTest test = Listeners.extentTest.get();
+
+		if (condition) {
+			test.pass("PASS: " + message);
+		} else {
+			try {
+				String base64Screenshot = Screenshot.captureScreenshotBase64(driver);
+				test.fail("FAIL: " + message,
+						MediaEntityBuilder.createScreenCaptureFromBase64String(base64Screenshot).build());
+			} catch (Exception e) {
+				test.fail("FAIL: " + message + " (Screenshot failed: " + e.getMessage() + ")");
+			}
+			softAssert.fail(message);
+		}
+	}
+
+	public void hardAssertWithReport(boolean condition, String expectation) {
+		ExtentTest test = Listeners.extentTest.get();
+		try {
+			Assert.assertTrue(condition, expectation);
+			test.pass("PASS: " + expectation);
+		} catch (AssertionError e) {
+			test.fail("FAIL: " + expectation + " -- actual result did not meet expectation.");
+			throw e;
 		}
 	}
 }

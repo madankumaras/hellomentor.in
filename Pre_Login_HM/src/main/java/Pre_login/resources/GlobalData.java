@@ -9,7 +9,7 @@ public class GlobalData {
 
     public GlobalData() throws IOException {
         prop = new Properties();
-        FileInputStream fis = new FileInputStream("src/main/resources/GlobalData.properties");
+        FileInputStream fis = new FileInputStream(System.getProperty("user.dir") + "\\src\\main\\java\\Pre_login\\resources\\GlobalData.properties");
         prop.load(fis);
     }
 
@@ -32,6 +32,15 @@ public class GlobalData {
 	public Object getMobilePixelRatio() {
 		return Integer.parseInt(prop.getProperty("mobile.pixelRatio"));
 	}
+	
+	public String getBrowser() {
+	    return prop.getProperty("browser");
+	}
+
+	public boolean isHeadless() {
+	    return Boolean.parseBoolean(prop.getProperty("headless", "false"));
+	}
+
 
     // Add other getters as needed...
 }

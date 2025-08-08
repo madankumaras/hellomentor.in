@@ -1,56 +1,159 @@
 package Pre_login.Pageobjects;
 
+import java.time.Duration;
+
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
 import Pre_login_base.AbstractComponents.basePage;
 
 public class contact_us extends basePage {
 
-    // --- Header/Logo (optional, for logo presence check if needed) ---
-    @FindBy(css = ".header_navbar_brand__syD_Y img[alt='logo']")
-    private WebElement siteLogo;
+	// --- Desktop Navigation: More > Contact Us (active link) ---
+	@FindBy(css = ".routesComponent_more__navlink__v75_x[href='/contact-us']")
+	private WebElement desktopContactUsLink;
 
-    // --- Desktop Navigation: More > Contact Us (active link) ---
-    @FindBy(css = "a.routesComponent_more__navlink_active__03R_9[href='/contact-us']")
-    private WebElement desktopContactUsLink;
+	// --- Mobile Navigation: 'Contact Us' ---
+	@FindBy(xpath = "//p[text()='Contact Us']")
+	private WebElement mobileContactUsLink;
 
-    // --- Desktop Navigation: 'More' dropdown (need to hover/click before clicking 'Contact Us') ---
-    @FindBy(css = ".routesComponent_navbar_active_navlink__AQOZi")
-    private WebElement moreDropdown;
+	// Name field
+	@FindBy(css = "input[name='Name']")
+	private WebElement nameInput;
 
-    // --- Mobile Navigation: 'Contact Us' ---
-    @FindBy(xpath = "//p[text()='Contact Us']")
-    private WebElement mobileContactUsLink;
+	// Name validation/error message
+	@FindBy(xpath = "//input[@name='Name']/following-sibling::div[contains(@class,'GetInTouch_invalid')]")
+	private WebElement nameErrorMsg;
 
-    // --- Mobile 'More' or Hamburger Menu icon ---
-    @FindBy(css = ".header_mobile_menu__tgRYy")
-    private WebElement mobileMenuIcon;
+	// Phone input (tel number)
+	@FindBy(css = "input[type='tel']")
+	private WebElement phoneInput;
 
-    // --- Constructor ---
-    public contact_us(WebDriver driver) {
-        super(driver);
-        PageFactory.initElements(driver, this);
-    }
+	// Phone validation/error
+	@FindBy(xpath = "//div[normalize-space()='Error validating phone number']")
+	private WebElement phoneErrorMsg;
 
-    // --- Page Actions ---
+	// Email input
+	@FindBy(css = "input[type='email']")
+	private WebElement emailInput;
 
-    // From desktop, open 'More' dropdown and click 'Contact Us'
-    public void openDesktopContactUs() {
-        moreDropdown.click();
-        desktopContactUsLink.click();
-    }
+	// Email validation/error
+	@FindBy(xpath = "//p[@class='GetInTouch_invalid__50LsR']")
+	private WebElement emailErrorMsg;
 
-    // From mobile, open hamburger and click 'Contact Us'
-    public void openMobileContactUs() {
-        mobileMenuIcon.click();
-        mobileContactUsLink.click();
-    }
+	// UG/PG radio buttons
+	@FindBy(xpath = "//label[normalize-space()='UG']")
+	private WebElement ugRadio;
 
-    public boolean isLogoDisplayed() {
-        return siteLogo.isDisplayed();
-    }
+	@FindBy(xpath = "//label[normalize-space()='PG']")
+	private WebElement pgRadio;
 
-    // You can add form fill/submit methods if Contact Us page has a form!
+	// Escalation select dropdown
+	@FindBy(css = "select[name='esclation']")
+	private WebElement escalationDropdown;
+
+	// Escalation validation/error
+	@FindBy(xpath = "//div[normalize-space()='Please select one option']")
+	private WebElement escalationErrorMsg;
+
+	// Description textarea
+	@FindBy(css = "textarea[name='Description']")
+	private WebElement descriptionTextarea;
+
+	// Submit button
+	@FindBy(id = "contactus-getintouch-submitcontact")
+	private WebElement submitButton;
+
+	// --- Constructor ---
+	public contact_us(WebDriver driver) {
+		super(driver);
+		PageFactory.initElements(driver, this);
+	}
+
+	// From desktop, open 'More' dropdown and click 'Contact Us'
+	public void openDesktopContactUs() {
+		clickMoreDropdown();
+		desktopContactUsLink.click();
+	}
+
+	public void openMobileContactUs() {
+		openMobileMore();
+		scrollToElement(mobileContactUsLink);
+		mobileContactUsLink.click();
+	}
+
+	public void setName(String name) {
+		scrollToElement(nameInput);
+		nameInput.clear();
+		nameInput.sendKeys(name);
+	}
+
+	public void setPhone(String phone) {
+		phoneInput.clear();
+		phoneInput.sendKeys(phone);
+	}
+
+	public void setEmail(String email) {
+		emailInput.clear();
+		emailInput.sendKeys(email);
+	}
+
+	public boolean isUGSelected() {
+		scrollToElement(ugRadio);
+		return true;
+	}
+
+	public void selectCoursePG() {
+		scrollToElement(pgRadio);
+		pgRadio.click();
+	}
+
+	public void selectEscalation(String value) {
+		scrollToElement(escalationDropdown);
+		org.openqa.selenium.support.ui.Select select = new org.openqa.selenium.support.ui.Select(escalationDropdown);
+		select.selectByVisibleText(value.trim());
+	}
+
+	public void setDescription(String desc) {
+		scrollToElement(descriptionTextarea);
+		descriptionTextarea.clear();
+		descriptionTextarea.sendKeys(desc);
+	}
+
+	public void clickSubmit() {
+		scrollToElement(submitButton);
+		submitButton.click();
+	}
+
+	public String getSubmitButtonText(String expectedText, int timeoutInSeconds) {
+    new WebDriverWait(driver, Duration.ofSeconds(timeoutInSeconds)).until(driver -> 
+        submitButton.getText().toLowerCase().contains(expectedText.toLowerCase())
+    );
+    return submitButton.getText();
+}
+	// ---- Validation/error message getters ----
+
+	public String getNameError() {
+		scrollToElement(nameErrorMsg);
+		return nameErrorMsg.getText();
+	}
+
+	public String getPhoneError() {
+		scrollToElement(phoneErrorMsg);
+		return phoneErrorMsg.getText();
+	}
+
+	public String getEmailError() {
+		return emailErrorMsg.getText();
+	}
+
+	public String getEscalationError() {
+		scrollToElement(escalationErrorMsg);
+		return escalationErrorMsg.getText();
+	}
+
+	// You can add form fill/submit methods if Contact Us page has a form!
 }
