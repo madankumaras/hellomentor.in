@@ -57,12 +57,9 @@ public class MoreDropdownPageTest extends baseTest {
 					driver);
 
 		} else {
-			// Open More menu on mobile
-//            moreDropdownPage.openMobileMore();
-//            Listeners.extentTest.get().pass("Opened More menu on Mobile");
 
-			// Validate links on mobile More dropdown
-			// Validate More dropdown links - wrappers reopen menu before each validation
+		
+			// Validate More dropdown buttons in mob  - wrappers reopen menu before each validation
 			softAssertSS(softAssert, moreDropdownPage.openMobileUKPathwayAndValidateWithMenu(),
 					"Mobile UK Pathway link validation", testCaseName, driver);
 

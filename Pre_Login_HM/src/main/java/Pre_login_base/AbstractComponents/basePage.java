@@ -66,6 +66,7 @@ public abstract class basePage {
 
 	@FindBy(css = ".copiedToast_copied_container_active__V0X7g")
 	public WebElement copiedToast;
+	
 
 	// Constructor
 	public basePage(WebDriver driver) {
