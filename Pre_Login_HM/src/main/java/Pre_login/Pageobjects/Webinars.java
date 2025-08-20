@@ -1,12 +1,17 @@
 package Pre_login.Pageobjects;
 
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.time.Duration;
 import java.util.List;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.Dimension;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import Pre_login_base.AbstractComponents.basePage;
 
@@ -15,7 +20,7 @@ public class Webinars extends basePage {
 	Portal_LoginPage portalLogin = new Portal_LoginPage(driver);
 
 	// webinarsPage--web
-	@FindBy(css = ".routesComponent_navbar_active_navlink__AQOZi")
+	@FindBy(xpath = "//a[normalize-space()='Webinars']")
 	private WebElement webinarsLink;
 
 	// webinarsPage--mobile
@@ -64,8 +69,8 @@ public class Webinars extends basePage {
 
 	// --- Tabs ---
 	// Each tab clickable area (order: Live Sessions, Q&A, Polls, Raise Hand & Ask)
-	@FindBy(id = "tab-0")
-	private WebElement liveSessionsTab;
+	@FindBy(css = ".section4_tab_heading_font_active__TqBip")
+	private WebElement isliveSessionsTabActive;
 
 	@FindBy(id = "tab-1")
 	private WebElement questionsAnswersTab;
@@ -80,26 +85,22 @@ public class Webinars extends basePage {
 	@FindBy(css = ".section4_tab_heading_font_active__TqBip, .section4_tab_heading_font__CZbLs")
 	private List<WebElement> tabHeadingTexts;
 
-	// --- Content by tab ---
-	// Main subsection left image (visible in chosen tab)
-	@FindBy(css = ".section4_content_section_container__D87zu .section4_image_section__rTX8A img.section4_webinar_image_left__8Uacy")
-	private WebElement featureMainImage;
+	// All feature containers (one per tab, in order they appear: Live Sessions,
+	// Q&A, Polls, Raise Hand)
+	private By activeFeatureContainerBy = By.cssSelector("div[class*='section4_content_section_container']");
 
-	// GIF image left (if present)
-	@FindBy(css = ".section4_content_section_container__D87zu .section4_webinar_gif_left__2MpIZ")
-	private WebElement featureGifImage;
+	// Visible inner feature tab section
+	private By visibleTabSectionBy = By.cssSelector(".section4_content_section__e192m");
 
-	// Feature text title (per tab), e.g. "Master NEET Exam & Counselling in 60
-	// minutes!"
-	@FindBy(css = ".section4_text_content_section__DW132 h4")
-	private WebElement featureTitle;
+	// Child within the visible tab
+	private By titleBy = By.cssSelector(".section4_text_content_section__DW132 h4");
+	private By mainImageBy = By.cssSelector(".section4_image_section__rTX8A img.section4_webinar_image_left__8Uacy");
+	private By gifImageBy = By.cssSelector(".section4_webinar_gif_left__2MpIZ");
+	private By featureListBy = By.cssSelector(".section4_minor_list_section__RHFir p");
 
 	// List items present (each <p> under .section4_minor_list_section__RHFir)
 	@FindBy(css = ".section4_minor_list_section__RHFir p")
 	private List<WebElement> featureListItems;
-
-	@FindBy(css = ".section4_web_icon_style__Yr9N4")
-	private List<WebElement> tabHeadingIcon; // All 4 tab headings
 
 	// --- Upcoming Webinars OUTER containers ---
 	@FindBy(css = ".section6_section_six_container__aG2jN")
@@ -111,12 +112,21 @@ public class Webinars extends basePage {
 	@FindBy(css = ".section6_heading_section__k6WIV p")
 	private WebElement upcomingWebinarsDescription;
 
+	@FindBy(css = ".NewCustomCourse_font_ug__oMoEf")
+	private WebElement ugToggle;
+
 	// UG/PG toggle
 	@FindBy(xpath = "//div[@class='section6_top_section__SL4D_']//p[@class='NewCustomCourse_active_font_ug___JK_r'][normalize-space()='UG']")
 	private WebElement ugToggleActive;
 
 	@FindBy(xpath = "//div[@class='section6_top_section__SL4D_']//p[@class='NewCustomCourse_font_pg__uL5kL'][normalize-space()='PG']")
 	private WebElement pgToggle;
+
+	@FindBy(css = ".NewCustomCourse_active_font_pg__GTd5b")
+	private WebElement pgToggleActive;
+
+	@FindBy(css = ".section6_no_data_icon_container__jL48R")
+	private WebElement noData;
 
 	// Filter bar buttons
 	@FindBy(css = ".SmoothButton_btns__rIv68")
@@ -145,8 +155,12 @@ public class Webinars extends basePage {
 	private By cardDesc = By.cssSelector(".upcomingMainSection_webinar_desc__NNDQY");
 	// Price/FREE
 	private By cardPriceBanner = By.cssSelector(".countdownTimer_floating_banner__h6_ym");
-	// Book Now button
-	private By cardBookNowBtn = By.cssSelector(".countdownTimer_booking_button__k1nX4");
+
+	// card BookNow
+
+	@FindBy(css = ".countdownTimer_booking_button__k1nX4")
+	private WebElement CardbookNow;
+
 	// Countdown timer
 	private By cardCountdown = By.cssSelector(".countdownTimer_counter__8UjN7");
 
@@ -189,15 +203,17 @@ public class Webinars extends basePage {
 	}
 
 	public void webinarsPage() {
-		click(webinarsLink);
+		webinarsLink.click();
 	}
 
 	public void webinarsMobilePage() {
-		click(webinarsMobileLink);
+		openmobileMenuIcon();
+		webinarsMobileLink.click();
 	}
 
 	/** Checks whether the main webinars section is visible */
 	public boolean isTopSectionVisible() {
+		scrollToElement(webinarsTopSectionContainer);
 		return webinarsTopSectionContainer.isDisplayed();
 	}
 
@@ -243,18 +259,22 @@ public class Webinars extends basePage {
 	}
 
 	/** Get section heading ("Features to Enhance Your Experience") */
-	public String getFeaturesSectionHeader() {
-		return featuresSectionHeader.getText();
+	public boolean getFeaturesSectionHeader() {
+		return featuresSectionHeader.isDisplayed();
 	}
 
 	/** Get section description under heading */
-	public String getFeaturesSectionDescription() {
-		return featuresSectionDescription.getText();
+	public boolean getFeaturesSectionDescription() {
+		return featuresSectionDescription.isDisplayed();
 	}
 
-	/** Select the Live Sessions tab */
-	public void selectLiveSessionsTab() {
-		liveSessionsTab.click();
+	/**
+	 * Select the Live Sessions tab
+	 * 
+	 * @return
+	 */
+	public boolean isLiveSessionsActive() {
+		return isliveSessionsTabActive.getAttribute("class").contains("active");
 	}
 
 	/** Select the Questions & Answers tab */
@@ -277,38 +297,78 @@ public class Webinars extends basePage {
 		return tabHeadingTexts.stream().map(WebElement::getText).toList();
 	}
 
-	/** Get the main feature title (per tab) */
-	public String getFeatureTitleText() {
-		return featureTitle.getText();
+	public void waitForFeatureTabLoaded(String expectedTitle) {
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+		wait.until(driver -> {
+			try {
+				WebElement visibleSection = driver.findElement(visibleTabSectionBy);
+				String actualTitle = visibleSection.findElement(titleBy).getText().trim();
+				// System.out.println("Waiting for feature tab. Expected: ["
+				// + expectedTitle + "] Actual: [" + actualTitle + "]");
+				return !actualTitle.isEmpty() && actualTitle.equalsIgnoreCase(expectedTitle.trim());
+			} catch (Exception e) {
+				return false;
+			}
+		});
 	}
 
-	/** Get all visible feature list bullet points */
-	public List<String> getFeatureListItems() {
-		return featureListItems.stream().map(WebElement::getText).toList();
+	/**
+	 * Wait until a tab's feature container is visible after switching tabs
+	 */
+	public WebElement getActiveFeatureContainer() {
+		return driver.findElement(activeFeatureContainerBy);
 	}
 
-	/** Check if the main image for the tab is visible */
+	private WebElement getVisibleTabSection() {
+		return driver.findElement(visibleTabSectionBy);
+	}
+
+	public String getFeatureTitle() {
+		try {
+			return getVisibleTabSection().findElement(titleBy).getText().trim();
+		} catch (Exception e) {
+			return "";
+		}
+	}
+
 	public boolean isFeatureMainImageVisible() {
 		try {
-			return featureMainImage.isDisplayed();
+			return getVisibleTabSection().findElement(mainImageBy).isDisplayed();
 		} catch (Exception e) {
 			return false;
 		}
 	}
 
-	/** Check if the GIF image for the tab is visible */
 	public boolean isFeatureGifImageVisible() {
 		try {
-			return featureGifImage.isDisplayed();
+			return getVisibleTabSection().findElement(gifImageBy).isDisplayed();
 		} catch (Exception e) {
 			return false;
 		}
 	}
 
-	/** Get all tab heading icons */
-	public List<Boolean> getTabHeadingIcons() {
-		return tabHeadingIcon.stream().map(WebElement::isDisplayed).toList();
+	public List<String> getFeatureListItems() {
+		try {
+			return getVisibleTabSection().findElements(featureListBy).stream().map(WebElement::getText).toList();
+		} catch (Exception e) {
+			return List.of();
+		}
+	}
 
+	// Returns the icon WebElement from the visible tab section
+	public boolean isCurrentTabIconVisible() {
+		List<WebElement> tabSections = driver
+				.findElements(By.cssSelector(".section4_tab_section_container__teqdU > div"));
+		for (WebElement tab : tabSections) {
+			List<WebElement> activeHeadings = tab
+					.findElements(By.cssSelector("p.section4_tab_heading_font_active__TqBip"));
+			if (!activeHeadings.isEmpty()) {
+				// This tab is active
+				WebElement icon = tab.findElement(By.cssSelector(".section4_web_icon_style__Yr9N4"));
+				return icon.isDisplayed();
+			}
+		}
+		return false;
 	}
 
 	/** Scroll to the Upcoming Webinars section */
@@ -317,23 +377,39 @@ public class Webinars extends basePage {
 	}
 
 	/** Get section heading and description */
-	public String getUpcomingHeader() {
-		return upcomingWebinarsHeader.getText();
+	public boolean UpcomingHeaderisDisplayed() {
+		return upcomingWebinarsHeader.isDisplayed();
 	}
 
-	public String getUpcomingDescription() {
-		return upcomingWebinarsDescription.getText();
+	public boolean UpcomingDescriptionscrollToUpcomingSection() {
+		return upcomingWebinarsDescription.isDisplayed();
 	}
 
 	/** Switch to PG (calls click on toggle) */
 	public void selectPG() {
-
+		scrollToElement(pgToggle);
 		pgToggle.click();
+	}
+
+	public void selectUG() {
+		scrollToElement(ugToggle);
+		ugToggle.click();
 	}
 
 	/** Is UG toggle active? */
 	public boolean isUGActive() {
+		scrollToElement(ugToggleActive);
 		return ugToggleActive.getAttribute("class").contains("active");
+	}
+
+	/** Is PG toggle active? */
+	public boolean isPGActive() {
+		scrollToElement(pgToggleActive);
+		return pgToggleActive.getAttribute("class").contains("active");
+	}
+
+	public boolean NoData() {
+		return noData.isDisplayed();
 	}
 
 	/** Filter selectors (e.g., "All", "Karnataka") */
@@ -358,37 +434,74 @@ public class Webinars extends basePage {
 
 	/** Get all visible webinar cards */
 	public List<WebElement> getWebinarCards() {
+		scrollToElements(webinarCards);
 		return webinarCards;
 	}
 
 	/** Get number of webinar cards visible */
 	public int getVisibleWebinarCardCount() {
+		scrollToElements(webinarCards);
 		return webinarCards.size();
 	}
 
 	/** Read main details for a given card index */
 	public String getWebinarTitle(int idx) {
+		scrollToElements(webinarCards);
 		return webinarCards.get(idx).findElement(cardTitle).getText();
 	}
 
 	public String getWebinarDate(int idx) {
+		scrollToElements(webinarCards);
 		return webinarCards.get(idx).findElement(cardDate).getText();
 	}
 
 	public String getWebinarTime(int idx) {
+		scrollToElements(webinarCards);
 		return webinarCards.get(idx).findElement(cardTime).getText();
 	}
 
 	public String getWebinarDesc(int idx) {
+		scrollToElements(webinarCards);
 		return webinarCards.get(idx).findElement(cardDesc).getText();
 	}
 
 	public String getWebinarPriceBanner(int idx) {
+		scrollToElements(webinarCards);
 		return webinarCards.get(idx).findElement(cardPriceBanner).getText();
 	}
 
-	public boolean isWebinarImageVisible(int idx) {
-		return webinarCards.get(idx).findElement(cardImage).isDisplayed();
+	public boolean isWebinarImageVisibleAndValid(int idx) {
+		scrollToElements(webinarCards);
+		WebElement imgElement = webinarCards.get(idx).findElement(cardImage);
+
+		// 1. Check if image is displayed
+		if (!imgElement.isDisplayed()) {
+			return false;
+		}
+
+		// 2. Check if the image URL is valid (HTTP 2xx)
+		String imageUrl = imgElement.getAttribute("src");
+		try {
+			// Use URI.create() to avoid deprecated URL(String) constructor
+			URL url = java.net.URI.create(imageUrl).toURL();
+			HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+			connection.setRequestMethod("HEAD"); // faster than GET
+			connection.setConnectTimeout(5000); // 5s timeout
+			connection.setReadTimeout(5000); // 5s timeout
+			connection.connect();
+
+			int responseCode = connection.getResponseCode();
+			return (responseCode >= 200 && responseCode < 400);
+		} catch (Exception e) {
+			e.printStackTrace();
+			return false;
+		}
+	}
+
+	public Dimension getWebinarImageSize(int idx) {
+		scrollToElements(webinarCards);
+		WebElement imgElement = webinarCards.get(idx).findElement(cardImage);
+		return imgElement.getSize();
 	}
 
 	public boolean isCountdownVisible(int idx) {
@@ -400,8 +513,10 @@ public class Webinars extends basePage {
 	}
 
 	/** Click Book Now for a specific webinar card */
-	public void clickBookNowOnWebinar(int idx) {
-		webinarCards.get(idx).findElement(cardBookNowBtn).click();
+	public boolean ValidateBookNowonCard(int idx, String expectedUrlSubstring) {
+
+		return portalLogin.clickPlanBuyOrSignUpAndValidatePortal(CardbookNow, expectedUrlSubstring);
+
 	}
 
 	/** Scrolls to the banner section */

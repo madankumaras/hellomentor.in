@@ -119,7 +119,7 @@ public class About_Us extends basePage {
 
 	public boolean validateTermsOfServices() {
 
-		return ctrlClickLinkAndValidate(termsOfServicesLink, "Terms", "madan");
+		return ctrlClickLinkAndValidate(termsOfServicesLink, "Terms", "terms");
 	}
 
 	public boolean validateCancellationPolicy() {

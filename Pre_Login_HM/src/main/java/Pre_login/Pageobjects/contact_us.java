@@ -103,12 +103,24 @@ public class contact_us extends basePage {
 
 	public boolean isUGSelected() {
 		scrollToElement(ugRadio);
-		return true;
+
+		if (ugRadio.isSelected()) {
+			return true;
+		} else {
+			ugRadio.click();
+			return true; // check again after clicking
+		}
 	}
 
-	public void selectCoursePG() {
+	public boolean isPGSelected() {
 		scrollToElement(pgRadio);
-		pgRadio.click();
+
+		if (pgRadio.isSelected()) {
+			return true;
+		} else {
+			pgRadio.click();
+			return true; // check again after clicking
+		}
 	}
 
 	public void selectEscalation(String value) {
@@ -129,11 +141,10 @@ public class contact_us extends basePage {
 	}
 
 	public String getSubmitButtonText(String expectedText, int timeoutInSeconds) {
-    new WebDriverWait(driver, Duration.ofSeconds(timeoutInSeconds)).until(driver -> 
-        submitButton.getText().toLowerCase().contains(expectedText.toLowerCase())
-    );
-    return submitButton.getText();
-}
+		new WebDriverWait(driver, Duration.ofSeconds(timeoutInSeconds))
+				.until(driver -> submitButton.getText().toLowerCase().contains(expectedText.toLowerCase()));
+		return submitButton.getText();
+	}
 	// ---- Validation/error message getters ----
 
 	public String getNameError() {

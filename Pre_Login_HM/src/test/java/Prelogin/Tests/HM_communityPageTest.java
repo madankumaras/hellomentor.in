@@ -1,16 +1,16 @@
 package Prelogin.Tests;
 
+import org.testng.annotations.Test;
 import Pre_login.Pageobjects.HM_community;
 import Pre_login.Pageobjects.HM_community.JoinLinkValidationResult;
 import Pre_login.testComponents.Listeners;
 import Pre_login.testComponents.baseTest;
-import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 import java.util.List;
 
 public class HM_communityPageTest extends baseTest {
 
-	@Test
+	@Test(priority = 4, groups = { "regression" })
 	public void hmCommunityPageWorkflowTest() throws InterruptedException {
 		HM_community communityPage = new HM_community(driver);
 		SoftAssert softAssert = new SoftAssert();
@@ -26,6 +26,10 @@ public class HM_communityPageTest extends baseTest {
 			communityPage.goToCommunityPageMobile();
 			Listeners.extentTest.get().pass("PASS: Navigated to HM Community page [Mobile].");
 		}
+
+		// ------- 2. Logo verification -------
+		boolean isLogoDisplayed = communityPage.isLogoDisplayed();
+		hardAssertWithReport(isLogoDisplayed, "Site logo should be displayed on the HM_community page.");
 
 		// Step 2: Validate clicking Join Now & scrolling to community section
 		boolean joined = communityPage.clickFirstJoinNowAndScrollToCommunitySection();
@@ -105,7 +109,7 @@ public class HM_communityPageTest extends baseTest {
 		Listeners.extentTest.get().info("Search results for '" + searchTerm + "': " + searchedStates);
 
 		// Step 10: Telegram and WhatsApp icon visibility (mobile only)
-		if (platform.equalsIgnoreCase("mobile")) { 
+		if (platform.equalsIgnoreCase("mobile")) {
 			boolean tgIcon = communityPage.isTelegramIconVisible();
 			boolean waIcon = communityPage.isWhatsAppIconVisible();
 			softAssertSS(softAssert, tgIcon, "Telegram icon should be visible.", methodName + "_TelegramIcon", driver);
@@ -117,7 +121,7 @@ public class HM_communityPageTest extends baseTest {
 		softAssert.assertAll();
 
 		// ------- 6. Book Now modal scenario -------
-		boolean modalFlowOk = communityPage.openBookNowModalAndClose(communityPage.BookNowButton , 15);
+		boolean modalFlowOk = communityPage.openBookNowModalAndClose(communityPage.BookNowButton, 15);
 		hardAssertWithReport(modalFlowOk, "Book Now modal should appear and close correctly after clicking Book Now.");
 	}
 }

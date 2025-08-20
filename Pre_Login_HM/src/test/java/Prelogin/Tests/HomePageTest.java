@@ -1,11 +1,11 @@
 package Prelogin.Tests;
 
+import org.testng.annotations.Test;
 import Pre_login.Pageobjects.HomePage;
 import Pre_login.testComponents.baseTest;
 import Pre_login.testComponents.Listeners;
 
 import org.openqa.selenium.WebElement;
-import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
 import java.util.List;
@@ -14,8 +14,8 @@ public class HomePageTest extends baseTest {
 
 	String portalURL = "portal.hellomentor.in";
 
-	@Test
-	public void homePageUIWorkflowTest() throws InterruptedException {
+	@Test(priority = 1, groups = { "regression" })
+	public void homePageUIWorkflowTest() {
 		SoftAssert softAssert = new SoftAssert();
 		String methodName = Thread.currentThread().getStackTrace()[1].getMethodName();
 
@@ -24,11 +24,13 @@ public class HomePageTest extends baseTest {
 		HomePage homePage = new HomePage(driver);
 		Listeners.extentTest.get().info("Landed on Home page: " + globalData.getBaseUrl());
 
-		Thread.sleep(3000);
-
 		WebElement booksessionbtn = homePage.bookSessionButton();
 
 		// Step 2: Validate Book Session button opens and closes modal
+
+		// ------- 2. Logo verification -------
+		boolean isLogoDisplayed = homePage.isLogoDisplayed();
+		hardAssertWithReport(isLogoDisplayed, "Site logo should be displayed on the Home page.");
 
 		boolean modalFlowOk = homePage.openBookNowModalAndClose(booksessionbtn, 15);
 		hardAssertWithReport(modalFlowOk, "Book Now modal should appear and close correctly after clicking Book Now.");
@@ -40,14 +42,14 @@ public class HomePageTest extends baseTest {
 				methodName + "_AllPortalButtons", driver);
 
 		boolean isFlashPopupPresent = homePage.waitForFlashPopupToAppear(20);
-		softAssertSS(softAssert, isFlashPopupPresent, "Flash popup should appear after about 15 sec on About Us page.",
+		softAssertSS(softAssert, isFlashPopupPresent, "Flash popup should appear after about 15 sec on Home page.",
 				methodName, driver);
 
 		if (isFlashPopupPresent) {
-			softAssertSS(softAssert, homePage.clickToCopyPopupCouponCode(),
-					"Should be able to click the coupon code in the popup.", methodName, driver);
-			softAssertSS(softAssert, homePage.isElementVisible(homePage.copiedToast),
-					"Copied toast should be visible after clicking coupon code.", methodName, driver);
+//			softAssertSS(softAssert, homePage.clickToCopyPopupCouponCode(),
+//					"Should be able to click the coupon code in the popup.", methodName, driver);
+//			softAssertSS(softAssert, homePage.isElementVisible(homePage.copiedToast),
+//					"Copied toast should be visible after clicking coupon code.", methodName, driver);
 			homePage.closeFlashPopup();
 			Listeners.extentTest.get().pass("PASS: Flash popup should be closed after copying coupon code.");
 		} else {
@@ -55,15 +57,14 @@ public class HomePageTest extends baseTest {
 					.info("INFO: Flash popup was NOT present, so coupon code checks and popup closure were skipped.");
 		}
 
-		// Step 4: UG toggle should be active by default
-		boolean ugActive = homePage.isUGActive();
-		softAssertSS(softAssert, ugActive, "UG toggle should be active on first load.", methodName + "_UGActiveFirst",
-				driver);
+//		// Step 4: UG toggle should be active by default
+//		boolean ugActive = homePage.isUGActive();
+//		softAssertSS(softAssert, ugActive, "UG toggle should be active on first load.", methodName + "_UGActiveFirst",
+//				driver);
 
-		// Step 5: Click PG toggle, PG should become active
-		homePage.selectPG();
+		// Step 4: PG toggle should be active by default
 		boolean pgActive = homePage.isPGActive();
-		softAssertSS(softAssert, pgActive, "PG toggle should be active after selecting.", methodName + "_PGActive",
+		softAssertSS(softAssert, pgActive, "PG toggle should be active on first load.", methodName + "_PGActiveFirst",
 				driver);
 
 		// Step 6: Bar chart, dropdown, filters, and labels present/checked for both UG

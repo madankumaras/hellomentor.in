@@ -12,24 +12,22 @@ import org.openqa.selenium.edge.EdgeOptions;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Parameters;
 import org.testng.asserts.SoftAssert;
-
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.MediaEntityBuilder;
-
 import Pre_login.resources.GlobalData;
-
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
 
 public abstract class baseTest {
-
 	public WebDriver driver;
 	protected Screenshot_logs Screenshot;
 	protected GlobalData globalData;
 
 	@BeforeMethod(alwaysRun = true)
+	@Parameters("platform")
 	public void setUp() throws Exception {
 		Screenshot = new Screenshot_logs();
 		globalData = new GlobalData();
@@ -37,7 +35,6 @@ public abstract class baseTest {
 		String baseUrl = globalData.getBaseUrl();
 		String browser = globalData.getBrowser();
 		boolean isHeadless = globalData.isHeadless();
-
 		if (platform.equalsIgnoreCase("mobile") && browser.equalsIgnoreCase("chrome")) {
 			ChromeOptions options = new ChromeOptions();
 			Map<String, Object> deviceMetrics = new HashMap<>();
@@ -52,32 +49,26 @@ public abstract class baseTest {
 			if (isHeadless)
 				options.addArguments("--headless=new");
 			driver = new ChromeDriver(options);
-
 		} else if (browser.equalsIgnoreCase("chrome")) {
 			ChromeOptions options = new ChromeOptions();
 			if (isHeadless)
 				options.addArguments("--headless=new");
 			driver = new ChromeDriver(options);
-
 		} else if (browser.equalsIgnoreCase("firefox")) {
 			FirefoxOptions options = new FirefoxOptions();
 			if (isHeadless)
 				options.addArguments("--headless");
 			driver = new FirefoxDriver(options);
-
 		} else if (browser.equalsIgnoreCase("edge")) {
 			EdgeOptions options = new EdgeOptions();
 			if (isHeadless)
 				options.addArguments("--headless=new");
 			driver = new EdgeDriver(options);
-
 		} else {
 			throw new IllegalArgumentException("Browser not supported: " + browser);
 		}
-
 		driver.manage().window().maximize();
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-
 		try {
 			driver.get(baseUrl);
 			WebElement acceptCookiesButton = driver.findElement(By.id("accept_all"));
@@ -97,7 +88,6 @@ public abstract class baseTest {
 	public void softAssertSS(SoftAssert softAssert, boolean condition, String message, String testCaseName,
 			WebDriver driver) {
 		ExtentTest test = Listeners.extentTest.get();
-
 		if (condition) {
 			test.pass("PASS: " + message);
 		} else {

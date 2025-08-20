@@ -11,7 +11,6 @@
 
 	<test thread-count="5" name="Test">
 		<classes>
-			<class name="Pre_login.testComponents.baseTest" />
 			<class name="Prelogin.Tests.HomePageTest"/>
 		</classes>
 	</test> <!--

@@ -1,6 +1,6 @@
 package Pre_login_base.AbstractComponents;
 
-import org.openqa.selenium.By;
+
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.JavascriptExecutor;
@@ -9,6 +9,7 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
+import java.util.List;
 
 public abstract class basePage {
 	protected WebDriver driver;
@@ -25,6 +26,9 @@ public abstract class basePage {
 
 	@FindBy(xpath = "//p[@class='routesComponentMobile_font_sub_styles__faGJp'][normalize-space()='More']")
 	private WebElement mobileMoreLink;
+	
+	@FindBy(xpath = "//em[@id='zs-tip-close']")
+	private WebElement supportclosebtn;
 
 	// --- Header/Logo (Web/mob) ---
 	@FindBy(css = ".header_navbar_brand__syD_Y img[alt='logo']")
@@ -36,8 +40,8 @@ public abstract class basePage {
 	// ---one-to-one session Book Now button (Web/mob) ---
 
 	@FindBy(xpath = "//button[normalize-space()='Book Now']")
-	public  WebElement BookNowButton;
-	
+	public WebElement BookNowButton;
+
 	// Modal container for Book Your Free Session
 	@FindBy(css = ".bookmodal_modal_main_container__KGuGb")
 	protected WebElement bookSessionModal;
@@ -66,7 +70,6 @@ public abstract class basePage {
 
 	@FindBy(css = ".copiedToast_copied_container_active__V0X7g")
 	public WebElement copiedToast;
-	
 
 	// Constructor
 	public basePage(WebDriver driver) {
@@ -79,10 +82,18 @@ public abstract class basePage {
 		return wait.until(ExpectedConditions.visibilityOf(element));
 	}
 
-	// Wait for element using By (returns the WebElement)
-	public WebElement waitForElementToAppear(By locator) {
-		return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
-	}
+//	// Wait for element using By (returns the WebElement)
+//	public WebElement waitForElementAtIndex(List<WebElement> elements, int index) {
+//	    if (elements == null || elements.isEmpty()) {
+//	        throw new NoSuchElementException("Element list is empty or null");
+//	    }
+//	    if (index < 0 || index >= elements.size()) {
+//	        throw new IndexOutOfBoundsException("Invalid index: " + index);
+//	    }
+//	    return wait.until(ExpectedConditions.visibilityOf(elements.get(index)));
+//	}
+
+
 
 	// Common method: Click element
 	protected void click(WebElement element) {
@@ -117,16 +128,29 @@ public abstract class basePage {
 	}
 
 	// Scroll to an element (centered to avoid header overlap)
-		public void scrollToElement(WebElement element) {
-		    waitForWebElementToAppear(element, 8);
-		    ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", element);
-		    
-		    try {
-		        Thread.sleep(1000); // Optional: Allow time for scroll animation
-		    } catch (InterruptedException e) {
-		        Thread.currentThread().interrupt();
-		    }
+	public void scrollToElement(WebElement element) {
+		waitForWebElementToAppear(element, 8);
+		((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", element);
+
+		try {
+			Thread.sleep(1000); // Optional: Allow time for scroll animation
+		} catch (InterruptedException e) {
+			Thread.currentThread().interrupt();
 		}
+	}
+
+	// Scroll to an elements (centered to avoid header overlap)
+	public void scrollToElements(List<WebElement> elements) {
+	    if (!elements.isEmpty()) {
+	        WebElement firstElement = elements.get(0);
+	        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", firstElement);
+	        try {
+	            Thread.sleep(1000);
+	        } catch (InterruptedException e) {
+	            Thread.currentThread().interrupt();
+	        }
+	    }
+	}
 
 
 	// From mobile, open hamburger and click 'Contact Us'
@@ -136,7 +160,7 @@ public abstract class basePage {
 	}
 
 	// Click the mobile 'Events' link
-	public void openMobileEvents(){
+	public void openMobileEvents() {
 		mobileMenuIcon.click();
 		scrollToElement(mobileEventsLink);
 		mobileEventsLink.click();
@@ -149,6 +173,12 @@ public abstract class basePage {
 		mobileMoreLink.click();
 	}
 
+	public void supporticon() {
+		scrollToElement(supportclosebtn);
+		waitForWebElementToAppear(supportclosebtn, 8);
+		supportclosebtn.click();
+	}
+	
 	// Check if the site logo is displayed
 	public boolean isLogoDisplayed() {
 		return siteLogo.isDisplayed();
@@ -163,7 +193,7 @@ public abstract class basePage {
 	public boolean openBookNowModalAndClose(WebElement btn, int maxWaitSeconds) {
 		try {
 			// Click Book Now button
-			//System.out.println(btn);
+			// System.out.println(btn);
 			scrollToElement(btn); // Ensure it's in view
 			waitForWebElementToAppear(btn, 8); // Wait for it to be visible
 			click(btn);
@@ -187,7 +217,6 @@ public abstract class basePage {
 			return false; // Any failure results in false
 		}
 	}
-
 
 	// Wait for the flash popup to be visible (e.g., after 15 sec of page load)
 	public boolean waitForFlashPopupToAppear(int maxWaitSecs) {
@@ -249,7 +278,6 @@ public abstract class basePage {
 	public boolean clickToCopyPopupCouponCode() {
 		try {
 			waitForWebElementToAppear(popupCouponCode, 8).click();
-			// Optionally: verify that a popup/toast/copy notification is shown
 			return true;
 		} catch (Exception e) {
 			return false;

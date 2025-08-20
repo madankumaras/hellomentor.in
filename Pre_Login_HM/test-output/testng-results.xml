@@ -2,24 +2,27 @@
 <testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2025-08-08T00:16:59 IST" name="Suite" finished-at="2025-08-08T00:17:54 IST" duration-ms="55693">
+  <suite started-at="2025-08-20T00:14:04 IST" name="Suite" finished-at="2025-08-20T00:14:36 IST" duration-ms="32481">
     <groups>
+      <group name="regression">
+        <method signature="HomePageTest.homePageUIWorkflowTest()[pri:1, instance:Prelogin.Tests.HomePageTest@2f67a4d3]" name="homePageUIWorkflowTest" class="Prelogin.Tests.HomePageTest"/>
+      </group> <!-- regression -->
     </groups>
-    <test started-at="2025-08-08T00:16:59 IST" name="Test" finished-at="2025-08-08T00:17:54 IST" duration-ms="55693">
-      <class name="Prelogin.Tests.MoreDropdownPageTest">
-        <test-method is-config="true" signature="setUp()[pri:0, instance:Prelogin.Tests.MoreDropdownPageTest@68746f22]" started-at="2025-08-08T00:16:59 IST" name="setUp" finished-at="2025-08-08T00:17:03 IST" duration-ms="3905" status="PASS">
+    <test started-at="2025-08-20T00:14:04 IST" name="Test" finished-at="2025-08-20T00:14:36 IST" duration-ms="32481">
+      <class name="Prelogin.Tests.HomePageTest">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:Prelogin.Tests.HomePageTest@2f67a4d3]" started-at="2025-08-20T00:14:04 IST" name="setUp" finished-at="2025-08-20T00:14:08 IST" duration-ms="4408" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method signature="verifyMoreDropdownLinks()[pri:0, instance:Prelogin.Tests.MoreDropdownPageTest@68746f22]" started-at="2025-08-08T00:17:03 IST" name="verifyMoreDropdownLinks" finished-at="2025-08-08T00:17:54 IST" duration-ms="51291" status="PASS">
+        <test-method signature="homePageUIWorkflowTest()[pri:1, instance:Prelogin.Tests.HomePageTest@2f67a4d3]" started-at="2025-08-20T00:14:08 IST" name="homePageUIWorkflowTest" finished-at="2025-08-20T00:14:36 IST" duration-ms="27801" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- verifyMoreDropdownLinks -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:Prelogin.Tests.MoreDropdownPageTest@68746f22]" started-at="2025-08-08T00:17:54 IST" name="tearDown" finished-at="2025-08-08T00:17:54 IST" duration-ms="453" status="PASS">
+        </test-method> <!-- homePageUIWorkflowTest -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:Prelogin.Tests.HomePageTest@2f67a4d3]" started-at="2025-08-20T00:14:36 IST" name="tearDown" finished-at="2025-08-20T00:14:36 IST" duration-ms="246" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-      </class> <!-- Prelogin.Tests.MoreDropdownPageTest -->
+      </class> <!-- Prelogin.Tests.HomePageTest -->
     </test> <!-- Test -->
   </suite> <!-- Suite -->
 </testng-results>

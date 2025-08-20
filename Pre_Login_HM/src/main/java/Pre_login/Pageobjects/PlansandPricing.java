@@ -23,22 +23,18 @@ public class PlansandPricing extends basePage {
 
 	@FindBy(xpath = "//div[p[normalize-space(text())='Plans & Pricing']]")
 	private WebElement PlansandPricingPageMobileLink;
-	
+
 	@FindBy(xpath = "//div[@class='PlansCards_plans_navbar_inner__VLt5o']//p[contains(text(),'Free')]")
 	private WebElement plansAndPricingmobileFreeLink;
-	
+
 	@FindBy(xpath = "//div[@class='PlansCards_plans_navbar_inner__VLt5o']//p[contains(text(),'Explore')]")
 	private WebElement plansAndPricingmobileExploreLink;
-	
+
 	@FindBy(xpath = "//div[@class='PlansCards_plans_navbar_inner__VLt5o']//p[contains(text(),'Achieve')]")
 	private WebElement plansAndPricingmobileAchieveLink;
-	
+
 	@FindBy(xpath = "//*[name()='rect' and contains(@y,'0.5')]")
 	private WebElement plansAndPricingMobileArrow;
-	
-	
-	
-	
 
 	// UG/PG Plan toggles
 	@FindBy(css = ".Section1___ug__5vljb")
@@ -104,12 +100,12 @@ public class PlansandPricing extends basePage {
 	@FindBy(xpath = "//div[@class='PlansModal_modal_content__fbLe7']//div[@class='PlansCards_mm_plan_subtitle__OjWVU']")
 	private WebElement modalPlanSubtitle;
 
-	@FindBy(xpath = "div[class='PlansModal_modal_content__fbLe7'] div[class='PlansCards_mm_offer_price__d_Gkb']")
+	@FindBy(css = "div[class='PlansModal_modal_content__fbLe7'] div[class='PlansCards_mm_offer_price__d_Gkb']")
 	private WebElement modalPlanOfferPrice;
 
-	// Modal Buy Now/Sign Up
-	@FindBy(css = "//div[@class='PlansModal_modal_content__fbLe7']//div//button[@class='PlanButton_plan_button_container__7ciYp']")
-	private WebElement modalActionBtn;
+	// Modal Buy Now/Sign up btn both UG and PG
+	@FindBy(css = "div[class='PlansModal_modal_content__fbLe7'] div[class='PlansCards_mm_price_container__LV3iK'] div button[class='PlanButton_plan_button_container__7ciYp']")
+	private WebElement modalBuyNowBtn;
 
 	// Modal features list
 	@FindBy(css = ".PlanModalFeatures_title__YsPSm")
@@ -134,35 +130,45 @@ public class PlansandPricing extends basePage {
 
 	// Navigates to PlansandPricing via mobile nav link
 	public void goToPlansandPricingPageMobile() {
+		openmobileMenuIcon();
 		PlansandPricingPageMobileLink.click();
 	}
-	
+
 	// Navigates to PlansandPricing via mobile Free link
 	public void goToPlansandPricingPageMobileFree() {
+		scrollToElement(plansAndPricingmobileFreeLink);
 		plansAndPricingmobileFreeLink.click();
 	}
-	
+
+
 	// Navigates to PlansandPricing via mobile Explore link
 	public void goToPlansandPricingPageMobileExplore() {
+		scrollToElement(plansAndPricingmobileExploreLink);
 		plansAndPricingmobileExploreLink.click();
 	}
+
 	// Navigates to PlansandPricing via mobile Achieve link
 	public void goToPlansandPricingPageMobileAchieve() {
+		scrollToElement(pgPlanTab);
 		plansAndPricingmobileAchieveLink.click();
 	}
-	
+
 	// Scrolls to the Plans and Pricing page mobile arrow
 	public void scrollToPlansandPricingMobileArrow() {
 		scrollToElement(plansAndPricingMobileArrow);
 		plansAndPricingMobileArrow.click();
-		
+
 	}
-	
 
 	// UG/PG tab controls
 	public void selectUG() {
 		scrollToElement(ugPlanTab);
 		ugPlanTab.click();
+	}
+
+	public boolean isPGActive() {
+		scrollToElement(pgPlanTab);
+		return pgPlanTab.getAttribute("class").contains("pg_active");
 	}
 
 	public void selectPG() {
@@ -172,19 +178,23 @@ public class PlansandPricing extends basePage {
 
 	// Titles, features, prices
 	public List<String> getPlanTitles() {
+		scrollToElements(planTitles);
 		return planTitles.stream().map(WebElement::getText).collect(Collectors.toList());
 	}
 
 	public List<String> getPlanPrices() {
+		scrollToElements(planPrices);
 		return planPrices.stream().map(WebElement::getText).collect(Collectors.toList());
 	}
 
 	public List<String> getPlanFeatures() {
+		scrollToElements(planFeatures);
 		return planFeatures.stream().map(WebElement::getText).collect(Collectors.toList());
 	}
 
 	public String getPlanCouponCode() {
 		try {
+			scrollToElements(planPrices);
 			return planCouponCode.getText();
 		} catch (Exception e) {
 			return null;
@@ -192,12 +202,24 @@ public class PlansandPricing extends basePage {
 	}
 
 	public List<String> getCouponPrices() {
+		scrollToElements(planCouponPrices);
 		return planCouponPrices.stream().map(WebElement::getText).collect(Collectors.toList());
+	}
+
+	public boolean clickToCopyPopupCouponCode() {
+		scrollToElement(planCouponCode);
+		try {
+			waitForWebElementToAppear(planCouponCode, 8).click();
+			return true;
+		} catch (Exception e) {
+			return false;
+		}
 	}
 
 	// --- "View Details" Modal handling ---
 	/** Click n-th "View Details", wait for modal, returns true if modal visible */
 	public boolean openPlanDetailsModal(int planCardIdx) {
+		scrollToElements(viewDetailsBtns);
 		viewDetailsBtns.get(planCardIdx).click();
 		try {
 			new WebDriverWait(driver, Duration.ofSeconds(10)).until(ExpectedConditions.visibilityOf(plansModalOuter));
@@ -207,7 +229,23 @@ public class PlansandPricing extends basePage {
 		}
 	}
 
+	public String getModalPlanTitle() {
+		scrollToElement(modalPlanTitle);
+		return modalPlanTitle.getText();
+	}
+
+	public String getModalOfferPrice() {
+		scrollToElement(modalPlanOfferPrice);
+		return modalPlanOfferPrice.getText();
+	}
+
+	public List<String> getModalFeatureTitles() {
+		scrollToElements(modalFeatureTitles);
+		return modalFeatureTitles.stream().map(WebElement::getText).collect(Collectors.toList());
+	}
+
 	public void closePlanDetailsModal() {
+		scrollToElement(plansModalCloseBtn);
 		try {
 			if (plansModalCloseBtn.isDisplayed())
 				plansModalCloseBtn.click();
@@ -216,25 +254,14 @@ public class PlansandPricing extends basePage {
 		}
 	}
 
-	public String getModalPlanTitle() {
-		return modalPlanTitle.getText();
-	}
-
-	public String getModalOfferPrice() {
-		return modalPlanOfferPrice.getText();
-	}
-
-	public List<String> getModalFeatureTitles() {
-		return modalFeatureTitles.stream().map(WebElement::getText).collect(Collectors.toList());
-	}
-
 	// --- Footer and Terms & Conditions ---
 	public void scrollToFooterGiftOffer() {
 		scrollToElement(footerGiftOfferSection);
 	}
 
 	public boolean clickTermsAndConditionsAndValidate(String expectedUrl, String expectedTitle) {
-		//String origUrl = driver.getCurrentUrl();
+		// String origUrl = driver.getCurrentUrl();
+		scrollToElement(termsAndConditionsLink);
 		termsAndConditionsLink.click();
 		try {
 			new WebDriverWait(driver, Duration.ofSeconds(8)).until(ExpectedConditions
@@ -251,32 +278,40 @@ public class PlansandPricing extends basePage {
 		}
 	}
 
+
 	public boolean clickFreeSignUpUGAndValidatePortal(String expectedUrlSubstring) {
+		scrollToElement(ugFreePlanSignUpBtn);
 		return portalLogin.clickPlanBuyOrSignUpAndValidatePortal(ugFreePlanSignUpBtn, expectedUrlSubstring);
 	}
 
 	public boolean clickExploreBuyNowUGAndValidatePortal(String expectedUrlSubstring) {
+		scrollToElement(ugExplorePlanBuyNowBtn);
 		return portalLogin.clickPlanBuyOrSignUpAndValidatePortal(ugExplorePlanBuyNowBtn, expectedUrlSubstring);
 	}
 
 	public boolean clickAchieveBuyNowUGAndValidatePortal(String expectedUrlSubstring) {
+		scrollToElement(ugAchievePlanBuyNowBtn);
 		return portalLogin.clickPlanBuyOrSignUpAndValidatePortal(ugAchievePlanBuyNowBtn, expectedUrlSubstring);
 	}
 
 	public boolean clickFreeSignUpPGAndValidatePortal(String expectedUrlSubstring) {
+		scrollToElement(pgFreePlanSignUpBtn);
 		return portalLogin.clickPlanBuyOrSignUpAndValidatePortal(pgFreePlanSignUpBtn, expectedUrlSubstring);
 	}
 
 	public boolean clickExploreBuyNowPGAndValidatePortal(String expectedUrlSubstring) {
+		scrollToElement(pgExplorePlanBuyNowBtn);
 		return portalLogin.clickPlanBuyOrSignUpAndValidatePortal(pgExplorePlanBuyNowBtn, expectedUrlSubstring);
 	}
 
 	public boolean clickAchieveBuyNowPGAndValidatePortal(String expectedUrlSubstring) {
+		scrollToElement(pgAchievePlanBuyNowBtn);
 		return portalLogin.clickPlanBuyOrSignUpAndValidatePortal(pgAchievePlanBuyNowBtn, expectedUrlSubstring);
 	}
 
 	public boolean clickFreeSignUpUGAndValidatePortalinModel(String expectedUrlSubstring) {
-		return portalLogin.clickPlanBuyOrSignUpAndValidatePortal(modalActionBtn, expectedUrlSubstring);
+		scrollToElement(modalBuyNowBtn);
+		return portalLogin.clickPlanBuyOrSignUpAndValidatePortal(modalBuyNowBtn, expectedUrlSubstring);
 	}
 
 }

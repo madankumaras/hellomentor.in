@@ -7,11 +7,12 @@ import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.By;
 
 import java.util.List;
-import java.util.Set;
 
 import Pre_login_base.AbstractComponents.basePage;
 
 public class OnetoOneGuidance extends basePage {
+
+	Portal_LoginPage portalLogin = new Portal_LoginPage(driver);
 
 	@FindBy(xpath = "//a[normalize-space()='One to One NEET Guidance']")
 	private WebElement oneToOneNeetGuidanceLink;
@@ -33,6 +34,14 @@ public class OnetoOneGuidance extends basePage {
 	// The "Get Started - It's FREE" button
 	@FindBy(xpath = "//a[@href='https://portal.hellomentor.in/login']")
 	private WebElement getStartedBtnLink;
+
+	// 11th section
+
+	@FindBy(css = ".section11_sectionten_container__H4bnG")
+	private WebElement sectionModel;
+
+	@FindBy(id = "onetoone-sectionten-booksession")
+	private WebElement BookNowbtn;
 
 	// --- 1-to-1 Session Banner Section Elements ---
 
@@ -73,61 +82,50 @@ public class OnetoOneGuidance extends basePage {
 		PageFactory.initElements(driver, this);
 	}
 
-	// Scroll to section if not in view
-	public void scrollToSection() {
-		scrollToElement(sectionMain);
+	public void OnetoOnePage() {
+		scrollToElement(oneToOneNeetGuidanceLink);
+		click(oneToOneNeetGuidanceLink);
+	}
+	
+	public WebElement bookNowbtn()
+	{
+		return bookNowButton;
+	}
+
+	// Click "Get Started - It's FREE", switch to new tab, and validate URL
+	public boolean webPortalLogin(String expectedUrlSubstring) {
+		scrollToElement(PortalloginButton);
+		return portalLogin.clickPlanBuyOrSignUpAndValidatePortal(PortalloginButton, expectedUrlSubstring);
 	}
 
 	// Get all card titles
 	public List<String> getCardTitles() {
+		scrollToElement(sectionMain);
 		return cards.stream().map(card -> card.findElement(By.cssSelector(".Card_contentHead__0JGNl p")).getText())
 				.toList();
 	}
 
 	// Click "Get Started - It's FREE", switch to new tab, and validate URL
-	public boolean clickGetStartedAndValidate(String expectedUrl) {
-		String originalHandle = driver.getWindowHandle();
-		Set<String> prevTabs = driver.getWindowHandles();
-
-		// Click inside a button which has an <a> tag (open in new tab)
-		getStartedBtnLink.click();
-
-		String newTab = null;
-		// Wait for new tab
-		for (int i = 0; i < 15; i++) {
-			Set<String> nextTabs = driver.getWindowHandles();
-			if (nextTabs.size() > prevTabs.size()) {
-				nextTabs.removeAll(prevTabs);
-				newTab = nextTabs.iterator().next();
-				break;
-			}
-			try {
-				Thread.sleep(150);
-			} catch (InterruptedException ignored) {
-			}
-		}
-		if (newTab == null)
-			throw new RuntimeException("No new tab opened for Get Started link!");
-
-		driver.switchTo().window(newTab);
-		boolean result = driver.getCurrentUrl().contains(expectedUrl);
-
-		// Validate login page elements
-		Portal_LoginPage portalLoginPage = new Portal_LoginPage(driver);
-		portalLoginPage.isPortalLoginPage();
-
-		driver.close();
-		driver.switchTo().window(originalHandle);
-		return result;
+	public boolean PortalLogin(String expectedUrlSubstring) {
+		scrollToElement(getStartedBtnLink);
+		return portalLogin.clickPlanBuyOrSignUpAndValidatePortal(getStartedBtnLink, expectedUrlSubstring);
 	}
 
-	/** Scroll to the webinar banner section */
-	public void scrollToWebinarBannerSection() {
-		scrollToElement(webinarBannerContainer);
+	// 11th Section
+
+	public boolean eleventhSection() {
+		scrollToElement(sectionModel);
+		return sectionModel.isDisplayed();
+	}
+	
+	public WebElement Booknow()
+	{
+		return BookNowbtn;
 	}
 
 	/** Validate key elements in the webinar banner section are displayed */
 	public boolean isWebinarBannerSectionVisible() {
+		scrollToElement(webinarBannerContainer);
 		return webinarBannerContainer.isDisplayed() && sessionForHeading.isDisplayed()
 				&& floatingPriceSection.isDisplayed() && availableViaLabel.isDisplayed();
 	}
@@ -161,9 +159,10 @@ public class OnetoOneGuidance extends basePage {
 		return registeredCount.getText();
 	}
 
-	/** Click the "Book Now" button in banner */
-	public void clickBannerBookNow() {
-		bannerBookNowButton.click();
+	/** Click the "Book Now" button in banner 
+	 * @return */
+	public WebElement BannerBookNow() {
+		return bannerBookNowButton ;
 	}
 
 	/** Get "Booked" label text */

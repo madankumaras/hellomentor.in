@@ -1,6 +1,8 @@
 package Pre_login.Pageobjects;
 
 import java.util.List;
+import java.util.stream.Collectors;
+
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
@@ -9,6 +11,10 @@ import Pre_login_base.AbstractComponents.basePage;
 public class OneToOneSessionBookingModal extends basePage {
 
 	// --- Main Modal Elements ---
+
+	@FindBy(xpath = "//button[@id='home-landingsection-booksession']")
+	private WebElement homePagebookSessionButton;
+
 	@FindBy(css = ".bookmodal_modal_main_container__KGuGb")
 	private WebElement modalContainer;
 
@@ -19,10 +25,17 @@ public class OneToOneSessionBookingModal extends basePage {
 	private WebElement modalSubHeading;
 
 	/** UG/PG Toggles */
-	@FindBy(css = ".NewCustomCourse_active_font_ug___JK_r")
+	@FindBy(css = ".NewCustomCourse_font_ug__oMoEf")
 	private WebElement ugToggle;
+
+	@FindBy(css = ".NewCustomCourse_active_font_ug___JK_r")
+	private WebElement ugState;
+
 	@FindBy(css = ".NewCustomCourse_font_pg__uL5kL")
 	private WebElement pgToggle;
+
+	@FindBy(css = ".NewCustomCourse_active_font_pg__GTd5b")
+	private WebElement pgState;
 
 	/** Form Inputs */
 	@FindBy(css = "input[name='firstName']")
@@ -35,6 +48,13 @@ public class OneToOneSessionBookingModal extends basePage {
 	/** State selector */
 	@FindBy(xpath = "//input[@placeholder='Select State']")
 	private WebElement stateInput;
+	
+	@FindBy(css = ".bookmodal_couponregister_error__djTiB")
+	private WebElement modelError;
+
+	@FindBy(css = ".bookmodal_couponregister_error__djTiB")
+	private List<WebElement> modeAllErrormsg;
+
 	@FindBy(css = ".bookmodal_state_list__loCik li p")
 	private List<WebElement> stateDropdownOptions;
 
@@ -48,8 +68,11 @@ public class OneToOneSessionBookingModal extends basePage {
 	@FindBy(css = "input[id='Video Call']")
 	private WebElement videoCallRadio;
 
+	@FindBy(css = ".bookmodal_error_msg__0iiBy")
+	private WebElement modelErrormsg;
+
 	// "Next" button
-	@FindBy(id = "ug-next-booksession")
+	@FindBy(css = ".bookmodal_sessions_btn_modal__UgPv6")
 	private WebElement nextButton;
 
 	// --- Booking Confirmation Modal ---
@@ -70,11 +93,18 @@ public class OneToOneSessionBookingModal extends basePage {
 	@FindBy(css = ".modal_time_slots_container .modal_time_fnt")
 	private List<WebElement> availableSlots;
 
+	// one slot to wait
+	@FindBy(css = ".modal_time_slots_container")
+	public WebElement oneslot;
+
 	@FindBy(css = ".modal_para_no_slots")
 	private WebElement noSlotsMessage;
 
+	@FindBy(css = ".calender_select_error_validate")
+	private WebElement SelectslotErrormsg;
+
 	// "Submit" button in confirmation booking screen
-	@FindBy(css = "button[type='submit'], .bookingConfirmation_sessions_btn_modal__UgPv6")
+	@FindBy(css = ".btn_submit")
 	private WebElement submitButton;
 
 	// --- Success Modal ---
@@ -84,7 +114,7 @@ public class OneToOneSessionBookingModal extends basePage {
 	@FindBy(css = ".booksuccessfull_modal_heading_fnt__K0E_J")
 	private WebElement bookingSuccessHeading;
 
-	@FindBy(css = "bookmodal_btn_close___Dmz_c")
+	@FindBy(css = ".bookmodal_btn_close___Dmz_c")
 	private WebElement bookingSuccessCloseBtn;
 
 	public OneToOneSessionBookingModal(WebDriver driver) {
@@ -94,13 +124,27 @@ public class OneToOneSessionBookingModal extends basePage {
 
 	// ========== ACTIONS ==========
 
+	public void bookSessionButton() {
+		homePagebookSessionButton.click();
+	}
+
 	/** Select UG or PG */
 	public void selectUG() {
 		ugToggle.click();
 	}
 
+	public boolean isUGActive() {
+		scrollToElement(ugState);
+		return ugState.getAttribute("class").contains("pg_active");
+	}
+
 	public void selectPG() {
 		pgToggle.click();
+	}
+
+	public boolean isPGActive() {
+		scrollToElement(pgState);
+		return pgState.getAttribute("class").contains("active");
 	}
 
 	/** Fill booking form */
@@ -145,6 +189,17 @@ public class OneToOneSessionBookingModal extends basePage {
 		videoCallRadio.click();
 	}
 
+	public String ModelerrorMsg() {
+		return modelErrormsg.getText();
+	}
+
+	public List<String> getModalAllErrorMessages() {
+
+		waitForWebElementToAppear(modelError, 8);
+		// Return trimmed text of each error
+		return modeAllErrormsg.stream().map(e -> e.getText().trim()).collect(Collectors.toList());
+	}
+
 	/** Click Next to proceed to booking confirmation */
 	public void clickNext() {
 		nextButton.click();
@@ -173,8 +228,9 @@ public class OneToOneSessionBookingModal extends basePage {
 
 	public void selectDateByDayText(String day) {
 		for (WebElement dateBtn : activeDays) {
-			if (dateBtn.getText().trim().equals(day)) {
+			if (dateBtn.getText().trim().equals(day.trim())) {
 				dateBtn.click();
+				// waitForWebElementToAppear(oneslot, 10);
 				break;
 			}
 		}
@@ -199,8 +255,11 @@ public class OneToOneSessionBookingModal extends basePage {
 	 * clicked, false otherwise.
 	 */
 	public boolean selectSlotByText(String slotText) {
+		System.out.println("Trying to select slot: [" + slotText + "]");
 		for (WebElement slot : availableSlots) {
-			if (slot.getText().trim().equalsIgnoreCase(slotText.trim())) {
+			String slotValue = slot.getText().replace("\u00A0", " ").replaceAll("\\s+", " ").trim();
+			System.out.println("Available slot: [" + slotValue + "]");
+			if (slotValue.equalsIgnoreCase(slotText.trim())) {
 				slot.click();
 				return true;
 			}
@@ -216,6 +275,10 @@ public class OneToOneSessionBookingModal extends basePage {
 		} catch (Exception e) {
 			return false;
 		}
+	}
+
+	public String selectSloterrorMsg() {
+		return SelectslotErrormsg.getText();
 	}
 
 	public boolean areSlotsAvailable() {
