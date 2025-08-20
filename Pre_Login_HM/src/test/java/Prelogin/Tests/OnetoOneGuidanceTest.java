@@ -11,7 +11,7 @@ public class OnetoOneGuidanceTest extends baseTest {
 
 	String portalUrl = "portal.hellomentor.in";
 
-	@Test(priority = 1, groups = {"regression"})
+	@Test(groups = {"regression"})
 	public void verifyOnetoOneGuidancePage() throws InterruptedException {
 		SoftAssert softAssert = new SoftAssert();
 		String testCaseName = Thread.currentThread().getStackTrace()[1].getMethodName();

@@ -10,7 +10,7 @@ import java.util.List;
 
 public class HM_communityPageTest extends baseTest {
 
-	@Test(priority = 4, groups = { "regression" })
+	@Test(groups = { "regression" })
 	public void hmCommunityPageWorkflowTest() throws InterruptedException {
 		HM_community communityPage = new HM_community(driver);
 		SoftAssert softAssert = new SoftAssert();

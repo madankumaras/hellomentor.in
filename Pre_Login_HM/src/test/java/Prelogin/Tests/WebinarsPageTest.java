@@ -8,7 +8,7 @@ import Pre_login.testComponents.baseTest;
 
 public class WebinarsPageTest extends baseTest {
 
-	@Test(priority = 2, groups = { "regression" })
+	@Test(groups = { "regression" })
 	public void testWebinarsFeaturesSection() {
 		SoftAssert softAssert = new SoftAssert();
 		Webinars webinars = new Webinars(driver);

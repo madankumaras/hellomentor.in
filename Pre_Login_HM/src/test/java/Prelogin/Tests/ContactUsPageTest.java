@@ -8,7 +8,7 @@ import org.testng.asserts.SoftAssert;
 
 public class ContactUsPageTest extends baseTest {
 
-	@Test(priority = 3, groups = { "regression" })
+	@Test(groups = { "regression" })
 	public void testContactUsFormSubmission() throws Exception {
 		contact_us contactPage = new contact_us(driver);
 		String methodName = Thread.currentThread().getStackTrace()[1].getMethodName();

@@ -14,7 +14,7 @@ public class HomePageTest extends baseTest {
 
 	String portalURL = "portal.hellomentor.in";
 
-	@Test(priority = 1, groups = { "regression" })
+	@Test(groups = { "regression" })
 	public void homePageUIWorkflowTest() {
 		SoftAssert softAssert = new SoftAssert();
 		String methodName = Thread.currentThread().getStackTrace()[1].getMethodName();

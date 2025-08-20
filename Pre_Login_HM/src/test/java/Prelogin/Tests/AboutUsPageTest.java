@@ -8,7 +8,7 @@ import org.testng.asserts.SoftAssert;
 
 public class AboutUsPageTest extends baseTest {
 
-	@Test(priority = 1, groups = {"regression"})
+	@Test(groups = {"regression"})
 	public void aboutUsPageEndtoEnd_Test() throws InterruptedException {
 
 		// Test case: Verify About Us page functionality end-to-end

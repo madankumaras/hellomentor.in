@@ -256,7 +256,7 @@ public class OneToOneBookingTest extends baseTest {
 //		}
 //		return filtered.toArray(new Object[0][0]);
 //
-	@Test(priority = 2, groups = { "negative", "regression" })
+	@Test(groups = { "negative", "regression" })
 	public void testBookingModalNegativeValidation() throws InterruptedException {
 		SoftAssert softAssert = new SoftAssert();
 		OneToOneSessionBookingModal modal = new OneToOneSessionBookingModal(driver);

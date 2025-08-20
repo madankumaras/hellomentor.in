@@ -12,7 +12,7 @@ public class PlansandPricingTest extends baseTest {
 
 	String portalUrl = "portal.hellomentor.in";
 
-	@Test(priority = 1, groups = { "regression" })
+	@Test(groups = { "regression" })
 	public void verifyPlansandPricingPage() throws InterruptedException {
 		PlansandPricing pp = new PlansandPricing(driver);
 		SoftAssert softAssert = new SoftAssert();

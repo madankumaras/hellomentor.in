@@ -15,15 +15,15 @@
 			</run>
 		</groups>
 		<classes>
+			<class name="Prelogin.Tests.PlansandPricingTest" />
 			<class name="Prelogin.Tests.ContactUsPageTest" />
-			<class name="Prelogin.Tests.MoreDropdownPageTest" />
+			<class name="Prelogin.Tests.HM_communityPageTest" />
 			<class name="Prelogin.Tests.AboutUsPageTest" />
 			<class name="Prelogin.Tests.HomePageTest" />
 			<class name="Prelogin.Tests.OnetoOneGuidanceTest" />
 			<class name="Prelogin.Tests.OneToOneBookingTest" />
 			<class name="Prelogin.Tests.WebinarsPageTest" />
-			<class name="Prelogin.Tests.HM_communityPageTest" />
-			<class name="Prelogin.Tests.PlansandPricingTest" />
+			<class name="Prelogin.Tests.MoreDropdownPageTest" />
 		</classes>
 	</test>
 

@@ -8,7 +8,7 @@ import org.testng.asserts.SoftAssert;
 
 public class MoreDropdownPageTest extends baseTest {
 
-	@Test(priority = 1, groups = {"regression"})
+	@Test(groups = {"regression"})
 	public void verifyMoreDropdownLinks() throws InterruptedException {
 		MoreDropdownPage moreDropdownPage = new MoreDropdownPage(driver);
 		String platform = globalData.getPlatform();
