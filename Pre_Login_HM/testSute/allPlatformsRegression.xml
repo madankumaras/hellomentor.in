@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Suite" parallel="false" thread-count="5">
+
+    <!-- Register your listener -->
+    <listeners>
+        <listener class-name="Pre_login.testComponents.Listeners" />
+    </listeners>
+
+    <!-- ================= Web Config ================= -->
+    <test name="Web Tests" thread-count="5">
+        <parameter name="platform" value="web" />
+        <parameter name="browser" value="chrome" />
+        <parameter name="baseUrl" value="https://hellomentor.in" />
+        <parameter name="headless" value="false" />
+
+        <groups>
+            <run>
+                <include name="regression" />
+            </run>
+        </groups>
+
+        <classes>
+            <class name="Prelogin.Tests.PlansandPricingTest" />
+            <class name="Prelogin.Tests.ContactUsPageTest" />
+            <class name="Prelogin.Tests.HM_communityPageTest" />
+            <class name="Prelogin.Tests.AboutUsPageTest" />
+            <class name="Prelogin.Tests.HomePageTest" />
+            <class name="Prelogin.Tests.OnetoOneGuidanceTest" />
+            <class name="Prelogin.Tests.OneToOneBookingTest" />
+            <class name="Prelogin.Tests.WebinarsPageTest" />
+            <class name="Prelogin.Tests.MoreDropdownPageTest" />
+        </classes>
+    </test>
+
+    <!-- ================= Tab Config ================= -->
+    <test name="Tab Tests" thread-count="5">
+        <parameter name="platform" value="tab" />
+        <parameter name="browser" value="chrome" />
+        <parameter name="baseUrl" value="https://hellomentor.in" />
+        <parameter name="headless" value="false" />
+        <parameter name="mobile.width" value="960" />
+        <parameter name="mobile.height" value="850" />
+        <parameter name="mobile.pixelRatio" value="3" />
+
+        <groups>
+            <run>
+                <include name="regression" />
+            </run>
+        </groups>
+
+        <classes>
+            <class name="Prelogin.Tests.PlansandPricingTest" />
+            <class name="Prelogin.Tests.ContactUsPageTest" />
+            <class name="Prelogin.Tests.HM_communityPageTest" />
+            <class name="Prelogin.Tests.AboutUsPageTest" />
+            <class name="Prelogin.Tests.HomePageTest" />
+            <class name="Prelogin.Tests.OnetoOneGuidanceTest" />
+            <class name="Prelogin.Tests.OneToOneBookingTest" />
+            <class name="Prelogin.Tests.WebinarsPageTest" />
+            <class name="Prelogin.Tests.MoreDropdownPageTest" />
+        </classes>
+    </test>
+
+    <!-- ================= Mobile Config ================= -->
+    <test name="Mobile Tests" thread-count="5">
+        <parameter name="platform" value="mobile" />
+        <parameter name="browser" value="chrome" />
+        <parameter name="baseUrl" value="https://hellomentor.in" />
+        <parameter name="headless" value="false" />
+        <parameter name="mobile.width" value="390" />
+        <parameter name="mobile.height" value="844" />
+        <parameter name="mobile.pixelRatio" value="3" />
+
+        <groups>
+            <run>
+                <include name="regression" />
+            </run>
+        </groups>
+
+        <classes>
+            <class name="Prelogin.Tests.PlansandPricingTest" />
+            <class name="Prelogin.Tests.ContactUsPageTest" />
+            <class name="Prelogin.Tests.HM_communityPageTest" />
+            <class name="Prelogin.Tests.AboutUsPageTest" />
+            <class name="Prelogin.Tests.HomePageTest" />
+            <class name="Prelogin.Tests.OnetoOneGuidanceTest" />
+            <class name="Prelogin.Tests.OneToOneBookingTest" />
+            <class name="Prelogin.Tests.WebinarsPageTest" />
+            <class name="Prelogin.Tests.MoreDropdownPageTest" />
+        </classes>
+    </test>
+
+</suite>
