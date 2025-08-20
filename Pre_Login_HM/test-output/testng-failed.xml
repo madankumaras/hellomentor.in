@@ -6,14 +6,13 @@
   </listeners>
   <test thread-count="5" name="Test(failed)">
     <classes>
-      <class name="Prelogin.Tests.ContactUsPageTest">
+      <class name="Prelogin.Tests.AboutUsPageTest">
         <methods>
-          <include name="testContactUsFormValidationErrors"/>
           <include name="tearDown"/>
           <include name="setUp"/>
-          <include name="testContactUsFormSubmission"/>
+          <include name="aboutUsPageEndtoEnd_Test"/>
         </methods>
-      </class> <!-- Prelogin.Tests.ContactUsPageTest -->
+      </class> <!-- Prelogin.Tests.AboutUsPageTest -->
     </classes>
   </test> <!-- Test(failed) -->
 </suite> <!-- Failed suite [Suite] -->

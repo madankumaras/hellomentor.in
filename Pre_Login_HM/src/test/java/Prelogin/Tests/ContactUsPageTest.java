@@ -30,6 +30,22 @@ public class ContactUsPageTest extends baseTest {
 		boolean isLogoDisplayed = contactPage.isLogoDisplayed();
 		hardAssertWithReport(isLogoDisplayed, "Site logo should be displayed on the ContactUs page.");
 
+		boolean isFlashPopupPresent = contactPage.waitForFlashPopupToAppear(20);
+		softAssertSS(softAssert, isFlashPopupPresent, "Flash popup should appear after about 15 sec on contactPage.",
+				methodName, driver);
+
+		if (isFlashPopupPresent) {
+//			softAssertSS(softAssert, contactPage.clickToCopyPopupCouponCode(),
+//					"Should be able to click the coupon code in the popup.", methodName, driver);
+//			softAssertSS(softAssert, contactPage.isElementVisible(aboutUsPage.copiedToast),
+//					"Copied toast should be visible after clicking coupon code.", methodName, driver);
+			contactPage.closeFlashPopup();
+			Listeners.extentTest.get().pass("PASS: Flash popup should be closed after copying coupon code.");
+		} else {
+			Listeners.extentTest.get()
+					.info("INFO: Flash popup was NOT present, so coupon code checks and popup closure were skipped.");
+		}
+
 		// -------- UG Course: Fill and Submit --------
 		if (contactPage.isUGSelected()) {
 			contactPage.setName("Test User UG");

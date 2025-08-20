@@ -6,7 +6,12 @@
 	<listeners>
 		<listener class-name="Pre_login.testComponents.Listeners" />
 	</listeners>
-
+	
+    <!-- Define global parameters (these override GlobalData.properties) -->
+    <parameter name="platform" value="web" />
+    <parameter name="browser" value="chrome" />
+    <parameter name="baseUrl" value="https://hellomentor.in" />
+    <parameter name="headless" value="false" />
 
 	<test thread-count="5" name="Test">
 		<groups>

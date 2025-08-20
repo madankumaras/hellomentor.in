@@ -11,9 +11,10 @@ public class OnetoOneGuidanceTest extends baseTest {
 
 	String portalUrl = "portal.hellomentor.in";
 
-	@Test(groups = {"regression"})
+	@Test(groups = { "regression" })
 	public void verifyOnetoOneGuidancePage() throws InterruptedException {
 		SoftAssert softAssert = new SoftAssert();
+		String platform = globalData.getPlatform();
 		String testCaseName = Thread.currentThread().getStackTrace()[1].getMethodName();
 
 		OnetoOneGuidance oneToOne = new OnetoOneGuidance(driver);
@@ -34,8 +35,8 @@ public class OnetoOneGuidanceTest extends baseTest {
 		softAssertSS(softAssert, oneToOne.webPortalLogin(portalUrl), "Validated portal login", testCaseName, driver);
 
 		boolean isFlashPopupPresent = oneToOne.waitForFlashPopupToAppear(20);
-		softAssertSS(softAssert, isFlashPopupPresent, "Flash popup should appear after about 15 sec on OnetoOneGuidance Page.",
-				testCaseName, driver);
+		softAssertSS(softAssert, isFlashPopupPresent,
+				"Flash popup should appear after about 15 sec on OnetoOneGuidance Page.", testCaseName, driver);
 
 		if (isFlashPopupPresent) {
 //			softAssertSS(softAssert, oneToOne.clickToCopyPopupCouponCode(),
@@ -47,6 +48,9 @@ public class OnetoOneGuidanceTest extends baseTest {
 		} else {
 			Listeners.extentTest.get()
 					.info("INFO: Flash popup was NOT present, so coupon code checks and popup closure were skipped.");
+		}
+		if (platform.equalsIgnoreCase("mobile") || platform.equalsIgnoreCase("tab")) {
+			oneToOne.supporticon();
 		}
 
 		// Step 3: Get and validate card titles
@@ -85,13 +89,14 @@ public class OnetoOneGuidanceTest extends baseTest {
 		softAssertSS(softAssert, priceText != null && !priceText.trim().isEmpty(), "Floating price text: " + priceText,
 				testCaseName, driver);
 
-		String availableViaText = oneToOne.getAvailableViaText();
-		softAssertSS(softAssert, availableViaText != null && !availableViaText.trim().isEmpty(),
-				"Available via label text: " + availableViaText, testCaseName, driver);
+		if ("web".equalsIgnoreCase(platform)) {
+			String availableViaText = oneToOne.getAvailableViaText();
+			softAssertSS(softAssert, availableViaText != null && !availableViaText.trim().isEmpty(),
+					"Available via label text: " + availableViaText, testCaseName, driver);
 
-		softAssertSS(softAssert, oneToOne.isAvailableViaIconVisible(), "Available via icon is visible", testCaseName,
-				driver);
-
+			softAssertSS(softAssert, oneToOne.isAvailableViaIconVisible(), "Available via icon is visible",
+					testCaseName, driver);
+		}
 		String registeredCount = oneToOne.getRegisteredCount();
 		softAssertSS(softAssert, registeredCount != null && !registeredCount.trim().isEmpty(),
 				"Registered count: " + registeredCount, testCaseName, driver);
@@ -119,7 +124,7 @@ public class OnetoOneGuidanceTest extends baseTest {
 
 		boolean bannerBooknow = oneToOne.openBookNowModalAndClose(oneToOne.BannerBookNow(), 15);
 		hardAssertWithReport(bannerBooknow,
-				"Book Now modal should appear and close correctly after clicking Book Now.");
+				"Banner Book Now modal should appear and close correctly after clicking Book Now.");
 
 		String bookedLabelText = oneToOne.getBookedLabelText();
 		softAssertSS(softAssert, bookedLabelText != null && !bookedLabelText.trim().isEmpty(),

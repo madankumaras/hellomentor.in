@@ -1,8 +1,8 @@
 package Pre_login_base.AbstractComponents;
 
-
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.support.FindBy;
@@ -26,7 +26,10 @@ public abstract class basePage {
 
 	@FindBy(xpath = "//p[@class='routesComponentMobile_font_sub_styles__faGJp'][normalize-space()='More']")
 	private WebElement mobileMoreLink;
-	
+
+	@FindBy(css = ".zsiq-float-tooltip ")
+	private WebElement supportTooltip;
+
 	@FindBy(xpath = "//em[@id='zs-tip-close']")
 	private WebElement supportclosebtn;
 
@@ -82,19 +85,6 @@ public abstract class basePage {
 		return wait.until(ExpectedConditions.visibilityOf(element));
 	}
 
-//	// Wait for element using By (returns the WebElement)
-//	public WebElement waitForElementAtIndex(List<WebElement> elements, int index) {
-//	    if (elements == null || elements.isEmpty()) {
-//	        throw new NoSuchElementException("Element list is empty or null");
-//	    }
-//	    if (index < 0 || index >= elements.size()) {
-//	        throw new IndexOutOfBoundsException("Invalid index: " + index);
-//	    }
-//	    return wait.until(ExpectedConditions.visibilityOf(elements.get(index)));
-//	}
-
-
-
 	// Common method: Click element
 	protected void click(WebElement element) {
 		wait.until(ExpectedConditions.elementToBeClickable(element)).click();
@@ -141,17 +131,17 @@ public abstract class basePage {
 
 	// Scroll to an elements (centered to avoid header overlap)
 	public void scrollToElements(List<WebElement> elements) {
-	    if (!elements.isEmpty()) {
-	        WebElement firstElement = elements.get(0);
-	        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", firstElement);
-	        try {
-	            Thread.sleep(1000);
-	        } catch (InterruptedException e) {
-	            Thread.currentThread().interrupt();
-	        }
-	    }
+		if (!elements.isEmpty()) {
+			WebElement firstElement = elements.get(0);
+			((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});",
+					firstElement);
+			try {
+				Thread.sleep(1000);
+			} catch (InterruptedException e) {
+				Thread.currentThread().interrupt();
+			}
+		}
 	}
-
 
 	// From mobile, open hamburger and click 'Contact Us'
 	public void openmobileMenuIcon() {
@@ -174,11 +164,12 @@ public abstract class basePage {
 	}
 
 	public void supporticon() {
-		scrollToElement(supportclosebtn);
-		waitForWebElementToAppear(supportclosebtn, 8);
+		scrollToElement(supportTooltip);
+		Actions actions = new Actions(driver);
+		actions.moveToElement(supportTooltip).perform();
 		supportclosebtn.click();
 	}
-	
+
 	// Check if the site logo is displayed
 	public boolean isLogoDisplayed() {
 		return siteLogo.isDisplayed();

@@ -260,11 +260,13 @@ public class Webinars extends basePage {
 
 	/** Get section heading ("Features to Enhance Your Experience") */
 	public boolean getFeaturesSectionHeader() {
+		scrollToElement(featuresSectionHeader);
 		return featuresSectionHeader.isDisplayed();
 	}
 
 	/** Get section description under heading */
 	public boolean getFeaturesSectionDescription() {
+		scrollToElement(featuresSectionDescription);
 		return featuresSectionDescription.isDisplayed();
 	}
 
@@ -274,26 +276,31 @@ public class Webinars extends basePage {
 	 * @return
 	 */
 	public boolean isLiveSessionsActive() {
+		scrollToElement(isliveSessionsTabActive);
 		return isliveSessionsTabActive.getAttribute("class").contains("active");
 	}
 
 	/** Select the Questions & Answers tab */
 	public void selectQuestionsAnswersTab() {
+		scrollToElement(questionsAnswersTab);
 		questionsAnswersTab.click();
 	}
 
 	/** Select the Interactive Polls tab */
 	public void selectPollsTab() {
+		scrollToElement(pollsTab);
 		pollsTab.click();
 	}
 
 	/** Select the Raise Hand tab */
 	public void selectRaiseHandTab() {
+		scrollToElement(raiseHandTab);
 		raiseHandTab.click();
 	}
 
 	/** Get currently visible tab headings */
 	public List<String> getTabHeadingTexts() {
+		scrollToElements(tabHeadingTexts);
 		return tabHeadingTexts.stream().map(WebElement::getText).toList();
 	}
 

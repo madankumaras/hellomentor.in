@@ -20,7 +20,7 @@ public class WebinarsPageTest extends baseTest {
 		if (platform.equalsIgnoreCase("web")) {
 			webinars.webinarsPage();
 			Listeners.extentTest.get().pass("Navigated to Webinars page (Web)");
-		} else if (platform.equalsIgnoreCase("mobile")) {
+		} else if (platform.equalsIgnoreCase("mobile")|| (platform.equalsIgnoreCase("tab"))) {
 			webinars.webinarsMobilePage();
 			Listeners.extentTest.get().pass("Navigated to Webinars page (Mobile/tab)");
 		} else {

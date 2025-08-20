@@ -14,57 +14,60 @@ public class GlobalData {
 		prop.load(fis);
 	}
 
+	// Common getter with system property override
+	private String getProperty(String key) {
+		return System.getProperty(key, prop.getProperty(key));
+	}
+
 	public String getPlatform() {
-		return prop.getProperty("platform");
+		return getProperty("platform");
 	}
 
 	public String getBaseUrl() {
-		return prop.getProperty("baseUrl");
+		return getProperty("baseUrl");
 	}
 
 	public int getMobileWidth() {
-		return Integer.parseInt(prop.getProperty("mobile.width"));
+		return Integer.parseInt(getProperty("mobile.width"));
 	}
 
 	public int getMobileHeight() {
-		return Integer.parseInt(prop.getProperty("mobile.height"));
+		return Integer.parseInt(getProperty("mobile.height"));
 	}
 
-	public Object getMobilePixelRatio() {
-		return Integer.parseInt(prop.getProperty("mobile.pixelRatio"));
+	public double getMobilePixelRatio() {
+		return Double.parseDouble(getProperty("mobile.pixelRatio"));
 	}
 
 	public String getBrowser() {
-		return prop.getProperty("browser");
+		return getProperty("browser");
 	}
 
 	public boolean isHeadless() {
-		return Boolean.parseBoolean(prop.getProperty("headless", "false"));
+		return Boolean.parseBoolean(getProperty("headless"));
 	}
 
 	public String getUGFreePrice() {
-		return prop.getProperty("ug.free.price");
+		return getProperty("ug.free.price");
 	}
 
 	public String getUGExplorePrice() {
-		return prop.getProperty("ug.explore.price");
+		return getProperty("ug.explore.price");
 	}
 
 	public String getUGAchievePrice() {
-		return prop.getProperty("ug.achieve.price");
+		return getProperty("ug.achieve.price");
 	}
 
 	public String getPGFreePrice() {
-		return prop.getProperty("pg.free.price");
+		return getProperty("pg.free.price");
 	}
 
 	public String getPGExplorePrice() {
-		return prop.getProperty("pg.explore.price");
+		return getProperty("pg.explore.price");
 	}
 
 	public String getPGAchievePrice() {
-		return prop.getProperty("pg.achieve.price");
+		return getProperty("pg.achieve.price");
 	}
-
-	// Add other getters as needed...
 }

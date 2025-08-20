@@ -17,6 +17,9 @@ public class OnetoOneGuidance extends basePage {
 	@FindBy(xpath = "//a[normalize-space()='One to One NEET Guidance']")
 	private WebElement oneToOneNeetGuidanceLink;
 
+	@FindBy(xpath = "//a[normalize-space()='FAQ']")
+	private WebElement faqLink;
+
 	@FindBy(xpath = "//button[@id='onetoone-herosection-booksession']")
 	private WebElement bookNowButton;
 
@@ -83,12 +86,12 @@ public class OnetoOneGuidance extends basePage {
 	}
 
 	public void OnetoOnePage() {
-		scrollToElement(oneToOneNeetGuidanceLink);
+		scrollToElement(faqLink);
+		waitForWebElementToAppear(faqLink, 8);
 		click(oneToOneNeetGuidanceLink);
 	}
-	
-	public WebElement bookNowbtn()
-	{
+
+	public WebElement bookNowbtn() {
 		return bookNowButton;
 	}
 
@@ -117,9 +120,8 @@ public class OnetoOneGuidance extends basePage {
 		scrollToElement(sectionModel);
 		return sectionModel.isDisplayed();
 	}
-	
-	public WebElement Booknow()
-	{
+
+	public WebElement Booknow() {
 		return BookNowbtn;
 	}
 
@@ -127,7 +129,7 @@ public class OnetoOneGuidance extends basePage {
 	public boolean isWebinarBannerSectionVisible() {
 		scrollToElement(webinarBannerContainer);
 		return webinarBannerContainer.isDisplayed() && sessionForHeading.isDisplayed()
-				&& floatingPriceSection.isDisplayed() && availableViaLabel.isDisplayed();
+				&& floatingPriceSection.isDisplayed();
 	}
 
 	/** Returns header text ("1-to-1 Session for") */
@@ -159,10 +161,13 @@ public class OnetoOneGuidance extends basePage {
 		return registeredCount.getText();
 	}
 
-	/** Click the "Book Now" button in banner 
-	 * @return */
+	/**
+	 * Click the "Book Now" button in banner
+	 * 
+	 * @return
+	 */
 	public WebElement BannerBookNow() {
-		return bannerBookNowButton ;
+		return bannerBookNowButton;
 	}
 
 	/** Get "Booked" label text */

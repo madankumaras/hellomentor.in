@@ -20,10 +20,19 @@ public class PlansandPricingTest extends baseTest {
 
 		String platform = globalData.getPlatform();
 
-		if (platform.equalsIgnoreCase("web")) {
-			// --- WEB FLOW ---
-			pp.goToPlansandPricingPage();
-			Listeners.extentTest.get().pass("Navigated to Plans & Pricing page (Web)");
+		if (platform.equalsIgnoreCase("web") || platform.equalsIgnoreCase("tab")) {
+
+			// --- Navigation step depends on platform ---
+			if (platform.equalsIgnoreCase("web")) {
+				pp.goToPlansandPricingPage();
+				Listeners.extentTest.get().pass("Navigated to Plans & Pricing page (Web)");
+			} else { // platform = tab
+				pp.goToPlansandPricingPageMobile();
+				Listeners.extentTest.get().pass("Navigated to Plans & Pricing page (Tab)");
+			}
+//			// --- WEB FLOW ---
+//			pp.goToPlansandPricingPage();
+//			Listeners.extentTest.get().pass("Navigated to Plans & Pricing page (Web)");
 
 			// PG SECTION
 			softAssertSS(softAssert, pp.isPGActive(), "PG section active by default", testCaseName, driver);

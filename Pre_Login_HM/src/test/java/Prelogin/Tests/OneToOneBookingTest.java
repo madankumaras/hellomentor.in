@@ -24,7 +24,7 @@ public class OneToOneBookingTest extends baseTest {
 	// --------------
 	// Existing User Booking Test
 	// --------------
-	@Test(dataProvider = "ExistingUserBookingData", priority = 1, groups = { "regression" })
+	@Test(dataProvider = "ExistingUserBookingData", groups = { "regression" })
 	public void testExistingUserBooking(String name, String mobile, String email, String state, String visitType,
 			String expectedMentor, String scheduledDate, String slot, String planType) throws InterruptedException {
 
