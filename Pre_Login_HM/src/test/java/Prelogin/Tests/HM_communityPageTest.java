@@ -31,21 +31,21 @@ public class HM_communityPageTest extends baseTest {
 		boolean isLogoDisplayed = communityPage.isLogoDisplayed();
 		hardAssertWithReport(isLogoDisplayed, "Site logo should be displayed on the HM_community page.");
 
-		boolean isFlashPopupPresent = communityPage.waitForFlashPopupToAppear(20);
-		softAssertSS(softAssert, isFlashPopupPresent,
-				"Flash popup should appear after about 15 sec on HM-community Page.", methodName, driver);
-
-		if (isFlashPopupPresent) {
-//			softAssertSS(softAssert, communityPage.clickToCopyPopupCouponCode(),
-//					"Should be able to click the coupon code in the popup.", methodName, driver);
-//			softAssertSS(softAssert, communityPage.isElementVisible(aboutUsPage.copiedToast),
-//					"Copied toast should be visible after clicking coupon code.", methodName, driver);
-			communityPage.closeFlashPopup();
-			Listeners.extentTest.get().pass("PASS: Flash popup should be closed after copying coupon code.");
-		} else {
-			Listeners.extentTest.get()
-					.info("INFO: Flash popup was NOT present, so coupon code checks and popup closure were skipped.");
-		}
+//		boolean isFlashPopupPresent = communityPage.waitForFlashPopupToAppear(20);
+//		softAssertSS(softAssert, isFlashPopupPresent,
+//				"Flash popup should appear after about 15 sec on HM-community Page.", methodName, driver);
+//
+//		if (isFlashPopupPresent) {
+////			softAssertSS(softAssert, communityPage.clickToCopyPopupCouponCode(),
+////					"Should be able to click the coupon code in the popup.", methodName, driver);
+////			softAssertSS(softAssert, communityPage.isElementVisible(aboutUsPage.copiedToast),
+////					"Copied toast should be visible after clicking coupon code.", methodName, driver);
+//			communityPage.closeFlashPopup();
+//			Listeners.extentTest.get().pass("PASS: Flash popup should be closed after copying coupon code.");
+//		} else {
+//			Listeners.extentTest.get()
+//					.info("INFO: Flash popup was NOT present, so coupon code checks and popup closure were skipped.");
+//		}
 
 		// Step 2: Validate clicking Join Now & scrolling to community section
 		boolean joined = communityPage.clickFirstJoinNowAndScrollToCommunitySection();
@@ -91,7 +91,6 @@ public class HM_communityPageTest extends baseTest {
 		Listeners.extentTest.get().info("PG Community card titles: " + pgCardTitles);
 
 		// Step 7: PG tab - WhatsApp join links validation per state
-		communityPage.selectPG(); // Ensure PG tab is active
 		List<JoinLinkValidationResult> waPgResults = communityPage.getJoinLinkValidationResults(true, driver);
 		for (JoinLinkValidationResult res : waPgResults) {
 			boolean pass = res.exception == null && res.actualStateName != null

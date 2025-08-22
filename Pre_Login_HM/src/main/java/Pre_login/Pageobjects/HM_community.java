@@ -46,7 +46,7 @@ public class HM_community extends basePage {
 	@FindBy(css = ".section4_ug_styles_active__hbCqJ, .section4_ug_styles__xKiA3")
 	private WebElement ugTab;
 
-	@FindBy(css = ".section4_pg_styles_active__dtyDF, .section4_pg_styles__XhwzW")
+	@FindBy(css = ".section4_pg_styles__XhwzW")
 	private WebElement pgTab;
 
 	@FindBy(css = ".allInOneComponent_card_title__SLZM9, .allInOneComponent_card_title_pg__yOYrk")
@@ -135,9 +135,8 @@ public class HM_community extends basePage {
 
 	public void selectPG() {
 		scrollToElement(pgTab);
-		if (!pgTab.getAttribute("class").contains("active")) {
+		
 			pgTab.click();
-		}
 	}
 
 	// Get visible state/community names

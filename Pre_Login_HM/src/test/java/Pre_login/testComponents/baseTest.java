@@ -54,7 +54,6 @@ public abstract class baseTest {
 					+ "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.0.3 Mobile/15E148 Safari/604.1");
 
 			options.setExperimentalOption("mobileEmulation", mobileEmulation);
-			//options.addArguments("--force-device-scale-factor=0.75");
 			if (isHeadless)
 				options.addArguments("--headless=new");
 			driver = new ChromeDriver(options);
